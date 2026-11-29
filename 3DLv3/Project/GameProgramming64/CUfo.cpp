@@ -101,6 +101,8 @@ void CUfo::Update()
 		mpState->Start(this);
 	}
 
+	//TODO:UFOをカメラが向いている方向（正面）に向くようにする
+
 	// 親クラスの更新
 	CXCharacter::Update();
 

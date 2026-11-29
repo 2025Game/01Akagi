@@ -37,9 +37,6 @@
     <Filter Include="ソース ファイル\BaseSystem\Object\Character">
       <UniqueIdentifier>{cd141261-8358-49f2-9b48-4497f7306e1f}</UniqueIdentifier>
     </Filter>
-    <Filter Include="ソース ファイル\BaseSystem\Task">
-      <UniqueIdentifier>{32f39e1a-f8df-4d98-bb8f-d7f79c8c726b}</UniqueIdentifier>
-    </Filter>
     <Filter Include="ソース ファイル\Game\Character">
       <UniqueIdentifier>{0be70c8e-61dc-4fa3-aa35-03af8c7c032a}</UniqueIdentifier>
     </Filter>
@@ -57,6 +54,12 @@
     </Filter>
     <Filter Include="ソース ファイル\Game\Character\Rancher">
       <UniqueIdentifier>{632292de-c072-45fc-af6b-d3015459adab}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ソース ファイル\BaseSystem\Scene\Task">
+      <UniqueIdentifier>{32f39e1a-f8df-4d98-bb8f-d7f79c8c726b}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ソース ファイル\BaseSystem\Object\Camera">
+      <UniqueIdentifier>{6c3484cf-a400-478b-aba7-2fad36341af6}</UniqueIdentifier>
     </Filter>
   </ItemGroup>
   <ItemGroup>
@@ -151,7 +154,7 @@
       <Filter>ソース ファイル\Game\Scene</Filter>
     </ClCompile>
     <ClCompile Include="CTaskManager.cpp">
-      <Filter>ソース ファイル\BaseSystem\Task</Filter>
+      <Filter>ソース ファイル\BaseSystem\Scene\Task</Filter>
     </ClCompile>
     <ClCompile Include="CModelX.cpp">
       <Filter>ソース ファイル\BaseSystem\Model</Filter>
@@ -203,9 +206,6 @@
     </ClCompile>
     <ClCompile Include="CCube.cpp">
       <Filter>ソース ファイル\Game\Character</Filter>
-    </ClCompile>
-    <ClCompile Include="CCamera.cpp">
-      <Filter>ソース ファイル\BaseSystem\Object</Filter>
     </ClCompile>
     <ClCompile Include="CTransform.cpp">
       <Filter>ソース ファイル\BaseSystem\Object</Filter>
@@ -260,6 +260,9 @@
     </ClCompile>
     <ClCompile Include="CRancherDamage.cpp">
       <Filter>ソース ファイル\Game\Character\Rancher</Filter>
+    </ClCompile>
+    <ClCompile Include="CCamera.cpp">
+      <Filter>ソース ファイル\BaseSystem\Object\Camera</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
@@ -363,10 +366,10 @@
       <Filter>ソース ファイル\Game\Scene</Filter>
     </ClInclude>
     <ClInclude Include="CTask.h">
-      <Filter>ソース ファイル\BaseSystem\Task</Filter>
+      <Filter>ソース ファイル\BaseSystem\Scene\Task</Filter>
     </ClInclude>
     <ClInclude Include="CTaskManager.h">
-      <Filter>ソース ファイル\BaseSystem\Task</Filter>
+      <Filter>ソース ファイル\BaseSystem\Scene\Task</Filter>
     </ClInclude>
     <ClInclude Include="CModelX.h">
       <Filter>ソース ファイル\BaseSystem\Model</Filter>
@@ -421,9 +424,6 @@
     </ClInclude>
     <ClInclude Include="CCube.h">
       <Filter>ソース ファイル\Game\Character</Filter>
-    </ClInclude>
-    <ClInclude Include="CCamera.h">
-      <Filter>ソース ファイル\BaseSystem\Object</Filter>
     </ClInclude>
     <ClInclude Include="CTransform.h">
       <Filter>ソース ファイル\BaseSystem\Object</Filter>
@@ -481,6 +481,12 @@
     </ClInclude>
     <ClInclude Include="CRancherDamage.h">
       <Filter>ソース ファイル\Game\Character\Rancher</Filter>
+    </ClInclude>
+    <ClInclude Include="CCamera.h">
+      <Filter>ソース ファイル\BaseSystem\Object\Camera</Filter>
+    </ClInclude>
+    <ClInclude Include="CCameraState.h">
+      <Filter>ソース ファイル\BaseSystem\Object\Camera</Filter>
     </ClInclude>
   </ItemGroup>
 </Project>

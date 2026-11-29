@@ -94,6 +94,7 @@
     <ClInclude Include="CBlock.h" />
     <ClInclude Include="CBullet.h" />
     <ClInclude Include="CCamera.h" />
+    <ClInclude Include="CCameraState.h" />
     <ClInclude Include="CCharacter.h" />
     <ClInclude Include="CCharacter3.h" />
     <ClInclude Include="CCharacterManager.h" />

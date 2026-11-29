@@ -1,4 +1,5 @@
 #include "CCamera.h"
+#include "CUfo.h"
 #include "glut.h"
 
 #define ROTATION_RATE 0.5f
