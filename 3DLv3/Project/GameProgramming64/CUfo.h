@@ -8,6 +8,7 @@
 #include "CUfoMoveFast.h"
 #include "CUfoAbduction.h"
 #include "CUfoAttack.h"
+#include "CUfoDamage.h"
 
 
 class CUfo : public CXCharacter
@@ -23,6 +24,12 @@ public:
 	//衝突処理
 	void Collision();
 	void Init(CModelX* model);
+
+	const CCollider* GetBodyCol() const;
+
+	void TakeDamage(int damage);
+	void Knockback(const CVector& dir, float power = 10.0f, int time = 5);
+
 private:
 	static CUfo* mpInstance;  //インスタンス
 	CColliderCapsule mColliderCapsule;  //UFOの当たり判定
@@ -33,8 +40,10 @@ private:
 	std::unique_ptr<CUfoMove> mpMove;       //動く状態
 	std::unique_ptr<CUfoMoveFast> mpMoveFast; //早く動く状態
 	std::unique_ptr<CUfoAbduction> mpAbduction; //アブダクション中状態
-	std::unique_ptr <CUfoAttack> mpAttack; //攻撃状態
+	std::unique_ptr<CUfoAttack> mpAttack;  //攻撃状態
+	std::unique_ptr<CUfoDamage> mpDamage;  //ダメージ状態
 
+	//TODO:後で消す　もし敵にもHPをつけるならCXCharacter3につける
 	int mHp;
 };
 

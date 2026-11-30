@@ -1,13 +1,49 @@
 #include "CBullet.h"
 #include "CCollisionManager.h"
+#include "CUfo.h"
+#include "CEffect.h"
 
 void CBullet::Collision(CCollider* m, CCollider* o)
 {
+	
+	//衝突判定を行うコライダーかどうかを調べる
+	if (!m->CanHitTag(o->Tag())) return;
+
 	//コライダのmとoが衝突しているか判定
 	if (CCollider::Collision(m, o)) {
+		if (o->Tag() == ETag::EUFO)
+		{
+			//TODO:後で消す　dynamic_castは指定された型に変換する
+			//               変換できないとnullptrを格納する
+			//               HPの増減などの処理は武器側につける
+			
+			CUfo* ufo = dynamic_cast<CUfo*>(o->Parent());
+			if (ufo != nullptr)
+			{
+
+				//UFOのダメージを受けるコライダかどうか
+				const CCollider* bodyCol = ufo->GetBodyCol();
+				if (o == bodyCol)
+				{
+					//UFOにダメージを与える
+					ufo->TakeDamage(1);
+
+					CVector dir = CVector(0.0f, 0.0f, 1.0f) * mMatrixRotate;
+					dir.Normalize();
+
+					ufo->Knockback(dir, 5.0f, 15);
+
+					//エフェクト生成
+					new CEffect(o->Parent()->Position(), 1.0f, 1.0f, "exp.tga", 4, 4, 2);
+
+				}
+			}
+		}
+
 		//衝突している時は無効にする
 		mEnabled = false;
 	}
+	
 }
 
 CBullet::CBullet()
@@ -15,6 +51,8 @@ CBullet::CBullet()
 	, mCollider(this, &mMatrix, CVector(0.0f, 0.0f, 0.0f), 1.0f)
 {
 	mCollider.Tag(ETag::EBULLET);
+	mCollider.AddHitTag(ETag::ENONE);   //フィールド(その他もろもろのタグ)
+	mCollider.AddHitTag(ETag::EUFO);    //UFOのタグ
 }
 
 

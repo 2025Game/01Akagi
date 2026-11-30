@@ -510,6 +510,26 @@ CCharacter3* CCollider::Parent()
 	return mpParent;
 }
 
+//衝突判定を行うタグを追加
+void CCollider::AddHitTag(ETag tag)
+{
+	mHitTags.push_back(tag);
+}
+
+//衝突判定を行うタグを取り除く
+void CCollider::RemoveHitTag(ETag tag)
+{
+	auto remove = std::remove(mHitTags.begin(), mHitTags.end(), tag);
+	mHitTags.erase(remove, mHitTags.end());
+}
+
+//指定したタグと衝突判定を行うかどうか
+bool CCollider::CanHitTag(ETag tag) const
+{
+	auto find = std::find(mHitTags.begin(), mHitTags.end(), tag);
+	return find != mHitTags.end();  //TODO:あとで消す findで指定のタグが見つからなかった場合、リストの終端をかえす
+}
+
 void CCollider::Render() {
 	glPushMatrix();
 	//コライダの中心座標を計算

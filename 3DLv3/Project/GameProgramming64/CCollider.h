@@ -69,6 +69,14 @@ public:
 		const CVector& position, float radius);
 	//親ポインタの取得
 	CCharacter3* Parent();
+
+	//衝突判定を行うタグを追加
+	void AddHitTag(ETag tag);
+	//衝突判定を行うタグを取り除く
+	void RemoveHitTag(ETag tag);
+	//指定したタグと衝突判定を行うかどうか
+	bool CanHitTag(ETag tag) const;
+
 	//描画
 	void Render();
 protected:
@@ -79,6 +87,9 @@ protected:
 	CCharacter3* mpParent;//親
 	const CMatrix* mpMatrix;//親行列
 	float mRadius;	//半径
+
+	//衝突するタグのリスト(全てと当たり判定をとる場合は空にする)
+	std::vector<ETag> mHitTags;     
 };
 #endif
 

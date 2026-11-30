@@ -264,6 +264,9 @@
     <ClCompile Include="CCamera.cpp">
       <Filter>ソース ファイル\BaseSystem\Object\Camera</Filter>
     </ClCompile>
+    <ClCompile Include="CUfoDamage.cpp">
+      <Filter>ソース ファイル\Game\Character\UFO</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="CApplication.h">
@@ -487,6 +490,9 @@
     </ClInclude>
     <ClInclude Include="CCameraState.h">
       <Filter>ソース ファイル\BaseSystem\Object\Camera</Filter>
+    </ClInclude>
+    <ClInclude Include="CUfoDamage.h">
+      <Filter>ソース ファイル\Game\Character\UFO</Filter>
     </ClInclude>
   </ItemGroup>
 </Project>

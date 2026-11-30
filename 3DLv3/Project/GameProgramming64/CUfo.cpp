@@ -57,6 +57,8 @@ CUfo::CUfo() //TODO:UFOにぴったりのコライダーを考える
 	mpAbduction = std::make_unique<CUfoAbduction>();
 	//攻撃状態の作成
 	mpAttack = std::make_unique<CUfoAttack>();
+	//ダメージ状態の作成
+	mpDamage = std::make_unique<CUfoDamage>();
 
 	//タグの設定
 	Tag(ETag::EUFO);
@@ -95,6 +97,8 @@ void CUfo::Update()
 		case EState::EATTACK:
 			mpState = mpAttack.get();
 			break;
+		case EState::EDAMAGE:
+			mpState = mpDamage.get();
 		default:
 			break;
 		}
@@ -168,22 +172,6 @@ void CUfo::Collision(CCollider* m, CCollider* o)
 				CTransform::Update();
 			}
 		}
-		if (o->Type() == CCollider::EType::ESPHERE)
-		{
-
-			if (CCollider::Collision(m, o))
-			{
-				//弾に当たっているとき
-				if (o->Tag() == ETag::EBULLET)
-				{
-					mHp--;
-					printf("HP:%d\n", mHp);
-					//エフェクト生成
-					new CEffect(o->Parent()->Position(), 1.0f, 1.0f, "exp.tga", 4, 4, 2);
-
-				}
-			}
-		}
 		break;
 	}
 }
@@ -212,4 +200,32 @@ void CUfo::Collision()
 void CUfo::Init(CModelX* model)
 {
 	CXCharacter::Init(model);
+}
+
+const CCollider* CUfo::GetBodyCol() const
+{
+	return &mColliderCapsule;
+}
+
+void CUfo::TakeDamage(int damage)
+{
+	mHp -= damage;
+	printf("HP:%d\n", mHp);
+}
+
+void CUfo::Knockback(const CVector& dir, float power, int time)
+{
+
+	CUfoDamage* state = dynamic_cast<CUfoDamage*>(mpState);
+	//すでにダメージ状態なら処理しない
+	if (state == nullptr)
+	{
+		state = mpDamage.get();
+		//ノックバックに必要なパラメータを準備する
+		state->SetKnockback(dir, power, time);
+
+		//ダメージ状態にする
+		mpState->State(EState::EDAMAGE);
+	}
+
 }
