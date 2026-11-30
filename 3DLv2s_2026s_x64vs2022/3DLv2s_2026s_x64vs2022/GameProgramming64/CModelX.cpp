@@ -477,8 +477,9 @@ CSkinWeights::CSkinWeights(CModelX* model)
 	//オフセット行列取得
 	for (int i = 0; i < 16; i++) {
 		mOffset.M()[i] = atof(model->GetToken());
-		mOffset.Print();
 	}
+	mOffset.Print();
+
 	model->GetToken();	// }
 }
 
