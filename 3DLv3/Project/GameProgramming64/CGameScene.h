@@ -6,11 +6,13 @@
 #include "CXCharacter.h"
 #include "CXPlayer.h"
 #include "CColliderMesh.h"
+#include "CUi.h"
 //ゲームシーン
 class CGameScene :public CSceneBase
 {
 public:
 	CGameScene();
+	~CGameScene();
 	//シーン読み込み
 	void Load();
 	//シーンの更新処理
@@ -23,5 +25,7 @@ private:
 	CColliderMesh mColliderMesh; //メッシュコライダ
 	CColliderMesh mTownMwsh;
 
+
+	CUi* mpUi;
 };
 #endif

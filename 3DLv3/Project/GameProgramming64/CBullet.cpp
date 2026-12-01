@@ -31,10 +31,10 @@ void CBullet::Collision(CCollider* m, CCollider* o)
 					CVector dir = CVector(0.0f, 0.0f, 1.0f) * mMatrixRotate;
 					dir.Normalize();
 
-					ufo->Knockback(dir, 5.0f, 15);
+					ufo->Knockback(dir, 3.0f, 5);
 
 					//エフェクト生成
-					new CEffect(o->Parent()->Position(), 1.0f, 1.0f, "exp.tga", 4, 4, 2);
+					new CEffect(o->Parent()->Position(), 5.0f, 5.0f, "exp.tga", 4, 4, 2);
 
 				}
 			}

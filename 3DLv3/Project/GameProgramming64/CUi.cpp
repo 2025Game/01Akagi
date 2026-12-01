@@ -1,6 +1,10 @@
 #include <stdio.h>
 #include "CUi.h"
 #include "CCamera.h"
+#include "CUfo.h"
+#include "Utility.h"
+#define PLAYER_HP_TEX "UI\\gauge_bar-square_cyber-cyan_01_128.png"
+#define PLAYER_HP_TEXCOORD 4, 122, 78, 49 
 
 void CUi::Enemy(int enemy)
 {
@@ -20,6 +24,9 @@ CUi::CUi()
 
 {	//フォントファイルのロード
 	mFont.Load("FontWhite.png", 1, 64);
+	//HPバーを表示
+	mHpTexture.Load(PLAYER_HP_TEX);
+	
 }
 
 void CUi::Time(int time)
@@ -30,6 +37,12 @@ void CUi::Time(int time)
 void CUi::Render()
 {
 	CCamera::Start(0, 800, 0, 600);	//2D描画開始
+
+	//HPバーの表示
+	float PlayerHp = (float)CUfo::Instance()->HP() / (float)MAX_HP;
+	mHpTexture.DrawImage(5.0f, Utility::lerp(5.0f, 400.0f, PlayerHp), 570.0f, 585.0f, PLAYER_HP_TEXCOORD);
+
+
 	//描画色の設定（緑色の半透明）
 	glColor4f(0.0f, 1.0f, 0.0f, 0.5f);
 	//文字列編集エリアの作成
@@ -52,6 +65,7 @@ void CUi::Render()
 	sprintf(buf, "RY:%7.2f", mRotY);
 	//文字列の描画
 	mFont.Draw(500, 200, 8, 16, buf);
+
 	CCamera::End();	//2D描画終了
 }
 

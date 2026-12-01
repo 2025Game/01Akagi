@@ -9,6 +9,7 @@
 #include "CUfoAbduction.h"
 #include "CUfoAttack.h"
 #include "CUfoDamage.h"
+#define MAX_HP 11
 
 
 class CUfo : public CXCharacter
@@ -27,8 +28,11 @@ public:
 
 	const CCollider* GetBodyCol() const;
 
+	int HP();
 	void TakeDamage(int damage);
 	void Knockback(const CVector& dir, float power = 10.0f, int time = 5);
+
+
 
 private:
 	static CUfo* mpInstance;  //インスタンス

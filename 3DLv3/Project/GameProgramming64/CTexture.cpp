@@ -205,6 +205,7 @@ void CTexture::Draw(float left, float right, float bottom, float top, int tleft,
 
 void CTexture::DrawImage(float left, float right, float bottom, float top, int tleft, int tright, int tbottom, int ttop) const
 {
+
 	DrawImage(left, right, bottom, top,
 		(float)tleft / mHeader.width,
 		(float)tright / mHeader.width,

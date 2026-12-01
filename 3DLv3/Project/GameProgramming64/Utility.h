@@ -42,11 +42,7 @@ namespace Utility
     //線形補間(ベクトル)
     inline CVector lerp(const CVector& start, const CVector& end, const float t)
     {
-        return CVector(
-            lerp(start.X(), end.X(), t),
-            lerp(start.Y(), end.Y(), t),
-            lerp(start.Z(), end.Z(), t)
-        );
+        return start + (end - start) * t;
     }
 }
 

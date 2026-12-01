@@ -19,6 +19,11 @@ CGameScene::CGameScene()
 	: CSceneBase(EScene::eGame)
 {
 }
+CGameScene::~CGameScene()
+{
+	delete mpUi;
+	mpUi = nullptr;
+}
 void CGameScene::Load()
 {
 	//‰Û‘è ”wŒiƒ‚ƒfƒ‹ƒf[ƒ^‚Ì“Ç‚İ‚İ
@@ -47,6 +52,8 @@ void CGameScene::Load()
 
 	//ƒJƒƒ‰ˆÊ’u‚Ìİ’è
 	CCamera::Instance()->Scale(CVector(0.0f, 1.0f, -7.0f));
+
+	mpUi = new CUi();
 }
 void CGameScene::Update()
 {
@@ -72,5 +79,8 @@ void CGameScene::Update()
 
 	//ƒRƒ‰ƒCƒ_‚Ì•`‰æ
 	CCollisionManager::Instance()->Render();
+
+	//UI‚Ì•`‰æ
+	mpUi->Render();
 }
 

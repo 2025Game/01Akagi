@@ -23,7 +23,7 @@ CUfo* CUfo::Instance()
 CUfo::CUfo() //TODO:UFOにぴったりのコライダーを考える
 	: mColliderCapsule(this, &mMatrix, CVector(0.0f,3.5f,0.0f), CVector(0.0f, 0.5f, 0.0f), UFO_RADIUS)
 	, mAttackCapsule(this, &mMatrix, CVector(0.0f, 3.5f, 0.0f), CVector(0.0f, 3.5f, 50.0f), 5.0f)
-	, mHp(10)
+	, mHp(MAX_HP)
 {
 
 	mBottomCollider[0].Set(
@@ -205,6 +205,11 @@ void CUfo::Init(CModelX* model)
 const CCollider* CUfo::GetBodyCol() const
 {
 	return &mColliderCapsule;
+}
+
+int CUfo::HP()
+{
+	return mHp;
 }
 
 void CUfo::TakeDamage(int damage)
