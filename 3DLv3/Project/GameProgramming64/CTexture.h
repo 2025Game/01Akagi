@@ -1,6 +1,7 @@
 #ifndef CTEXTURE_H
 #define CTEXTURE_H
 #include "glut.h"
+#include "CVector.h"
 
 //リソースファイルフォルダ
 #define RES_DIR "res\\"
@@ -57,6 +58,10 @@ public:
 	void SetParts(int row, int col);
 	void Draw(float left, float right, float bottom, float top, float tleft, float tright, float tbottom, float ttop);
 	void Draw(float left, float right, float bottom, float top, int tleft, int tright, int tbottom, int ttop) const ;
+
+	void SetColor(const CVector& color);
+	const CVector& GetColor() const;
+
 private:
 	//	static std::map<std::string, CTexture>mTexFile;
 		//ファイル名
@@ -68,6 +73,9 @@ private:
 	//
 	int mRow;//行数
 	int mCol;//列数
+
+	//テクスチャの色
+	CVector mColor = CVector(1.0f, 1.0f, 1.0f);
 };
 
 #endif

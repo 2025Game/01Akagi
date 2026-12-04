@@ -3,8 +3,11 @@
 #include "CCamera.h"
 #include "CUfo.h"
 #include "Utility.h"
-#define PLAYER_HP_TEX "UI\\gauge_bar-square_cyber-cyan_01_128.png"
-#define PLAYER_HP_TEXCOORD 4, 122, 78, 49 
+#define PLAYER_HP_FRAME_TEX "UI\\HP_Frame.png"
+#define PLAYER_HP_BAR_TEX   "UI\\HP_BAR.png"
+#define PLAYER_HP_FRAME_TEXCOORD  4, 399, 78, 49 
+#define PLAYER_HP_BAR_TEXCOORD  0, 389, 0, 24 
+
 
 void CUi::Enemy(int enemy)
 {
@@ -24,8 +27,12 @@ CUi::CUi()
 
 {	//フォントファイルのロード
 	mFont.Load("FontWhite.png", 1, 64);
-	//HPバーを表示
-	mHpTexture.Load(PLAYER_HP_TEX);
+	//HPフレームのロード
+	mHpFrameTexture.Load(PLAYER_HP_FRAME_TEX);
+	//HPバーのロード
+	mHpBarTexture.Load(PLAYER_HP_BAR_TEX);
+
+
 	
 }
 
@@ -39,9 +46,36 @@ void CUi::Render()
 	CCamera::Start(0, 800, 0, 600);	//2D描画開始
 
 	//HPバーの表示
-	float PlayerHp = (float)CUfo::Instance()->HP() / (float)MAX_HP;
-	mHpTexture.DrawImage(5.0f, Utility::lerp(5.0f, 400.0f, PlayerHp), 570.0f, 585.0f, PLAYER_HP_TEXCOORD);
+	float PlayerHpRaito = (float)CUfo::Instance()->HP() / (float)MAX_HP;
+	//mHpTexture.DrawImage(5.0f, Utility::lerp(5.0f, 400.0f, PlayerHp), 570.0f, 585.0f, PLAYER_HP_TEXCOORD);
+	CVector frame_pos = CVector(5.0f, 570.0f, 0.0f);
+	CVector frame_size = CVector(395.0f, 29.0f, 0.0f);
+	mHpFrameTexture.DrawImage(
+		frame_pos.X(),
+		frame_pos.X() + frame_size.X(),
+		frame_pos.Y(),
+		frame_pos.Y() + frame_size.Y(),
+		PLAYER_HP_FRAME_TEXCOORD
 
+		);
+	CVector bar_pos =  frame_pos + CVector(4.0f, 2.0f, 0.0f);
+	CVector bar_size = CVector(389.0f, 24.0f, 0.0f);
+	bar_size.X(bar_size.X() * PlayerHpRaito);
+	
+
+	CVector color = CVector(0.0f, 1.0f, 0.0f);
+	if (PlayerHpRaito <= 0.1f) color = CVector(1.0f, 0.0f, 0.0f);
+	else if (PlayerHpRaito <= 0.5f) color = CVector(1.0f, 1.0f, 0.0f);
+	mHpBarTexture.SetColor(color);
+
+
+	mHpBarTexture.DrawImage(
+		bar_pos.X(),
+		bar_pos.X() + bar_size.X(),
+		bar_pos.Y(),
+		bar_pos.Y() + bar_size.Y(),
+		PLAYER_HP_BAR_TEXCOORD
+	);
 
 	//描画色の設定（緑色の半透明）
 	glColor4f(0.0f, 1.0f, 0.0f, 0.5f);

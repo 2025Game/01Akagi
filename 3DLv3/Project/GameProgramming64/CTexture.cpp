@@ -170,10 +170,10 @@ void CTexture::DrawImage(float left, float right, float bottom, float top, float
 	//テクスチャを指定
 	glBindTexture(GL_TEXTURE_2D, mId);
 
-	float diffuse[] = { 1.0f, 1.0f, 1.0f, 1.0f };
+	float diffuse[] = { mColor.X(), mColor.Y(), mColor.Z(), 1.0f};
 	//色の設定
-	glMaterialfv(GL_FRONT, GL_DIFFUSE, diffuse);
-//	glColor4fv(diffuse);
+	//glMaterialfv(GL_FRONT, GL_DIFFUSE, diffuse);
+	glColor4fv(diffuse);
 
 	glBegin(GL_TRIANGLES);
 	glTexCoord2f(tleft,  ttop);
@@ -201,6 +201,16 @@ void CTexture::DrawImage(float left, float right, float bottom, float top, float
 void CTexture::Draw(float left, float right, float bottom, float top, int tleft, int tright, int tbottom, int ttop) const
 {
 	DrawImage(left, right, bottom, top, tleft, tright, tbottom, ttop);
+}
+
+void CTexture::SetColor(const CVector& color)
+{
+	mColor = color;
+}
+
+const CVector& CTexture::GetColor() const
+{
+	return mColor;
 }
 
 void CTexture::DrawImage(float left, float right, float bottom, float top, int tleft, int tright, int tbottom, int ttop) const
