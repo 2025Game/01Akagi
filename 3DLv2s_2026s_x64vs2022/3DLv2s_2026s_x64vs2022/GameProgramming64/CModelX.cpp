@@ -18,6 +18,12 @@ CModelX::~CModelX()
 	{
 		delete mFrame[0];
 	}
+	for (size_t i = 0; i < mAnimationSet.size(); i++)
+	{
+		delete mAnimationSet[i];
+	}
+
+
 }
 
 void CModelX::Load(const char* file)
@@ -57,6 +63,11 @@ void CModelX::Load(const char* file)
 			//フレームを作成する
 			new CModelXFrame(this);
 		}
+		//単語がAnimationSetの場合
+		else if (strcmp(mToken, "AnimationSet") == 0) {
+			new CAnimationSet(this);
+		}
+
 	}
 
 
@@ -483,10 +494,37 @@ CSkinWeights::CSkinWeights(CModelX* model)
 	model->GetToken();	// }
 }
 
-
 CSkinWeights::~CSkinWeights()
 {
 	SAFE_DELETE_ARRAY(mpFrameName);
 	SAFE_DELETE_ARRAY(mpIndex);
 	SAFE_DELETE_ARRAY(mpWeight);
+}
+
+/*
+CAnimationSet
+*/
+CAnimationSet::CAnimationSet(CModelX* model)
+	: mpName(nullptr)
+{
+	model->mAnimationSet.push_back(this);
+	model->GetToken();	// Animation Name
+	//アニメーションセット名を退避
+	mpName = new char[strlen(model->Token()) + 1];
+	strcpy(mpName, model->Token());
+	printf("AnimationSet:%s\n", mpName);
+	model->GetToken(); // {
+	while (!model->EOT()) {
+		model->GetToken(); // } or Animation
+		if (strchr(model->Token(), '}'))break;
+		if (strcmp(model->Token(), "Animation") == 0) {
+			//とりあえず読み飛ばし
+			model->SkipNode();
+		}
+	}
+}
+
+CAnimationSet::~CAnimationSet()
+{
+	SAFE_DELETE_ARRAY(mpName);
 }
