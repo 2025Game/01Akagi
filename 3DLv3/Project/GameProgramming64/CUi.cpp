@@ -1,4 +1,5 @@
 #include <stdio.h>
+#include "main.h"
 #include "CUi.h"
 #include "CCamera.h"
 #include "CUfo.h"
@@ -6,7 +7,15 @@
 #define PLAYER_HP_FRAME_TEX "UI\\HP_Frame.png"
 #define PLAYER_HP_BAR_TEX   "UI\\HP_BAR.png"
 #define PLAYER_HP_FRAME_TEXCOORD  4, 399, 78, 49 
-#define PLAYER_HP_BAR_TEXCOORD  0, 389, 0, 24 
+#define PLAYER_HP_BAR_TEXCOORD  0, 389, 389, 24 
+#define COW_TEX "UI\\Cow.png"
+#define COW_TEXCOORD 0, 512, 512, 0
+#define HUMAN_TEX "UI\\Human.png"
+#define HUMAN_TEXCOORD 0, 224, 224, 0
+#define UI_TIPSIZE 70.0f
+#define ROBOT_TEX "UI\\robot.png"
+#define ROBOT_TEXCOORD 0, 64, 64, 0
+#define ROBOT_TIPSIZE 50.0f
 
 
 void CUi::Enemy(int enemy)
@@ -31,7 +40,12 @@ CUi::CUi()
 	mHpFrameTexture.Load(PLAYER_HP_FRAME_TEX);
 	//HPバーのロード
 	mHpBarTexture.Load(PLAYER_HP_BAR_TEX);
-
+	//牛アイコンのロード
+	mCowTexture.Load(COW_TEX);
+	//人アイコンのロード
+	mHumanTexture.Load(HUMAN_TEX);
+	//改造人間アイコンのロード
+	mRobotTexture.Load(ROBOT_TEX);
 
 	
 }
@@ -45,11 +59,13 @@ void CUi::Render()
 {
 	CCamera::Start(0, 800, 0, 600);	//2D描画開始
 
-	//HPバーの表示
+
+	//TODO: ゲージクラスの作成(動画を確認)
 	float PlayerHpRaito = (float)CUfo::Instance()->HP() / (float)MAX_HP;
 	//mHpTexture.DrawImage(5.0f, Utility::lerp(5.0f, 400.0f, PlayerHp), 570.0f, 585.0f, PLAYER_HP_TEXCOORD);
 	CVector frame_pos = CVector(5.0f, 570.0f, 0.0f);
 	CVector frame_size = CVector(395.0f, 29.0f, 0.0f);
+	//HPフレームの描画
 	mHpFrameTexture.DrawImage(
 		frame_pos.X(),
 		frame_pos.X() + frame_size.X(),
@@ -62,13 +78,12 @@ void CUi::Render()
 	CVector bar_size = CVector(389.0f, 24.0f, 0.0f);
 	bar_size.X(bar_size.X() * PlayerHpRaito);
 	
-
+	//ライフの量に応じて色を変える
 	CVector color = CVector(0.0f, 1.0f, 0.0f);
 	if (PlayerHpRaito <= 0.1f) color = CVector(1.0f, 0.0f, 0.0f);
 	else if (PlayerHpRaito <= 0.5f) color = CVector(1.0f, 1.0f, 0.0f);
 	mHpBarTexture.SetColor(color);
-
-
+	//HPバーの描画
 	mHpBarTexture.DrawImage(
 		bar_pos.X(),
 		bar_pos.X() + bar_size.X(),
@@ -77,6 +92,40 @@ void CUi::Render()
 		PLAYER_HP_BAR_TEXCOORD
 	);
 
+
+	CVector human_pos = CVector(WINDOW_WIDTH - UI_TIPSIZE - 30.0f, WINDOW_HEIGHT - UI_TIPSIZE, 0.0f);
+	CVector human_size = CVector(UI_TIPSIZE, UI_TIPSIZE, 0.0f);
+	//人間アイコンの描画
+	mHumanTexture.DrawImage(
+		human_pos.X(),
+		human_pos.X() + human_size.X(),
+		human_pos.Y(),
+		human_pos.Y() + human_size.Y(),
+		HUMAN_TEXCOORD
+	);
+
+	CVector cow_pos = CVector(WINDOW_WIDTH - UI_TIPSIZE * 2 - 40.0f, WINDOW_HEIGHT - UI_TIPSIZE, 0.0f);
+	CVector cow_size = CVector(UI_TIPSIZE, UI_TIPSIZE, 0.0f);
+	//牛アイコンの描画
+	mCowTexture.DrawImage(
+		cow_pos.X(),
+		cow_pos.X() + cow_size.X(),
+		cow_pos.Y(),
+		cow_pos.Y() + cow_size.Y(),
+		COW_TEXCOORD
+	);
+	
+	//改造人間アイコンの描画
+	mRobotTexture.DrawImage(
+		frame_pos.X(),
+		frame_pos.X() + ROBOT_TIPSIZE,
+		frame_pos.Y() - ROBOT_TIPSIZE -10.0f,
+		frame_pos.Y() -10.0f,
+		ROBOT_TEXCOORD
+	);
+	
+	
+	/*
 	//描画色の設定（緑色の半透明）
 	glColor4f(0.0f, 1.0f, 0.0f, 0.5f);
 	//文字列編集エリアの作成
@@ -99,6 +148,7 @@ void CUi::Render()
 	sprintf(buf, "RY:%7.2f", mRotY);
 	//文字列の描画
 	mFont.Draw(500, 200, 8, 16, buf);
+	*/
 
 	CCamera::End();	//2D描画終了
 }

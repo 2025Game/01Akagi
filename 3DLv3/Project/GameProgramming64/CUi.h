@@ -38,6 +38,9 @@ private:
 	int mTime;	//経過時間
 	CFont mFont;
 
-	CTexture mHpFrameTexture;
-	CTexture mHpBarTexture;
+	CTexture mHpFrameTexture;  //HPゲージのフレーム
+	CTexture mHpBarTexture;    //HPゲージのバー
+	CTexture mCowTexture;      //牛アイコン
+	CTexture mHumanTexture;    //人アイコン
+	CTexture mRobotTexture;    //改造人間アイコン
 };
