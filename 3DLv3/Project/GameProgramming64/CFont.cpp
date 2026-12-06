@@ -21,3 +21,8 @@ void CFont::Draw(float x, float y, float w, float h, const char c[])
 	}
 	return;
 }
+
+void CFont::SetColor(const CVector& color)
+{
+	mTexture.SetColor(color);
+}

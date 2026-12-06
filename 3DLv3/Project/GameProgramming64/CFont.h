@@ -10,6 +10,8 @@ public:
 	void Draw(float x, float y, float w, float h, char c);
 	//Draw(XÀ•W, YÀ•W, •, ‚‚³, •¶š—ñ)
 	void Draw(float x, float y, float w, float h, const char c[]);
+	//F‚ğİ’è‚·‚é
+	void SetColor(const CVector& color);
 private:
 	CTexture mTexture;
 };

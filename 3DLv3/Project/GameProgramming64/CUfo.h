@@ -28,10 +28,19 @@ public:
 
 	const CCollider* GetBodyCol() const;
 
+	//HPを取得する
 	int HP();
 	void TakeDamage(int damage);
 	void Knockback(const CVector& dir, float power = 10.0f, int time = 5);
 
+	//連れ去った人数を取得する
+	int AbductedHumanCount() const;
+	//連れ去った人数を設定する
+	void AbductedHumanCount(int count);
+	//連れ去った動物の数を取得する
+	int AbductedAnimalCount() const;
+	//連れ去った動物の数を設定する
+	void AbductedAnimalCount(int count);
 
 
 private:
@@ -49,6 +58,9 @@ private:
 
 	//TODO:後で消す　もし敵にもHPをつけるならCXCharacter3につける
 	int mHp;
+	int mAbductedHumanCount = 0;  //連れ去った人数
+	int mAbductedAnimalCount= 0; //連れ去った動物の数
+	int mCyborgCount;         //改造人間の数
 };
 
 #endif // !CUFO_H

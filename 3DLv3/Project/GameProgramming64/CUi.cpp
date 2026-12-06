@@ -13,9 +13,9 @@
 #define HUMAN_TEX "UI\\Human.png"
 #define HUMAN_TEXCOORD 0, 224, 224, 0
 #define UI_TIPSIZE 70.0f
-#define ROBOT_TEX "UI\\robot.png"
-#define ROBOT_TEXCOORD 0, 64, 64, 0
-#define ROBOT_TIPSIZE 50.0f
+#define CYBORG_TEX "UI\\Cyborg.png"
+#define CYBORG_TEXCOORD 0, 64, 64, 0
+#define CYBORG_TIPSIZE 50.0f
 
 
 void CUi::Enemy(int enemy)
@@ -45,7 +45,7 @@ CUi::CUi()
 	//人アイコンのロード
 	mHumanTexture.Load(HUMAN_TEX);
 	//改造人間アイコンのロード
-	mRobotTexture.Load(ROBOT_TEX);
+	mCyborgTexture.Load(CYBORG_TEX);
 
 	
 }
@@ -53,6 +53,13 @@ CUi::CUi()
 void CUi::Time(int time)
 {
 	mTime = time;
+}
+
+//クリア目標数の設定
+void CUi::SetTargetCount(int humanCount, int animalCount)
+{
+	mTargetHumanCount = humanCount;
+	mTargetAnimalCount = animalCount;
 }
 
 void CUi::Render()
@@ -116,15 +123,54 @@ void CUi::Render()
 	);
 	
 	//改造人間アイコンの描画
-	mRobotTexture.DrawImage(
+	mCyborgTexture.DrawImage(
 		frame_pos.X(),
-		frame_pos.X() + ROBOT_TIPSIZE,
-		frame_pos.Y() - ROBOT_TIPSIZE -10.0f,
+		frame_pos.X() + CYBORG_TIPSIZE,
+		frame_pos.Y() - CYBORG_TIPSIZE -10.0f,
 		frame_pos.Y() -10.0f,
-		ROBOT_TEXCOORD
+		CYBORG_TEXCOORD
 	);
 	
+	//文字列編集エリアの作成
+	char buf[64];
+
+
+	//文字の色設定
+	mFont.SetColor(CVector(0.0f, 1.0f, 1.0f));
+	//文字列の設定(人数カウント)
+	sprintf(buf, "%2d/%2d", CUfo::Instance()->AbductedHumanCount(), mTargetHumanCount);
+	//人数カウントの描画
+	mFont.Draw(
+		human_pos.X() -5.0f,
+		human_pos.Y(),
+		10, 16, buf
+	);
 	
+	//文字列の設定(動物の数カウント)
+	sprintf(buf, "%2d/%2d", CUfo::Instance()->AbductedAnimalCount(), mTargetAnimalCount);
+	//動物の数カウントの描画
+	mFont.Draw(
+		cow_pos.X() - 25.0f,
+		cow_pos.Y(),
+		10, 16, buf
+	);
+
+
+	//制限時間の計算
+	int totalSeconds = mTime / 60;   // フレーム数(60fps)を秒数に変換
+	int minutes = totalSeconds / 60;  // 分を計算
+	int seconds = totalSeconds % 60;  // 秒を計算
+
+
+	//文字列の設定(制限時間)
+	sprintf(buf, "TIME %02d:%02d", minutes, seconds);
+	//文字の色設定
+	mFont.SetColor(CVector(0.0f, 1.0f, 0.0f));
+
+	//制限時間の描画
+	mFont.Draw(415, 584, 10, 16, buf);
+	
+
 	/*
 	//描画色の設定（緑色の半透明）
 	glColor4f(0.0f, 1.0f, 0.0f, 0.5f);

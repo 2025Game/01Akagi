@@ -27,5 +27,7 @@ private:
 
 
 	CUi* mpUi;
+	int mTime;  //§ŒÀŠÔ
+
 };
 #endif

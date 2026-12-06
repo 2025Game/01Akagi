@@ -234,3 +234,28 @@ void CUfo::Knockback(const CVector& dir, float power, int time)
 	}
 
 }
+
+//連れ去った人数を取得する
+int CUfo::AbductedHumanCount() const
+{
+	return  mAbductedHumanCount;
+}
+
+//連れ去った人数を設定する
+void CUfo::AbductedHumanCount(int count)
+{
+	mAbductedHumanCount = count;
+}
+
+//連れ去った動物の数を取得する
+int CUfo::AbductedAnimalCount() const
+{
+	return mAbductedAnimalCount;
+}
+
+//連れ去った動物の数を設定する
+void CUfo::AbductedAnimalCount(int count)
+{
+	mAbductedAnimalCount = count;
+}
+

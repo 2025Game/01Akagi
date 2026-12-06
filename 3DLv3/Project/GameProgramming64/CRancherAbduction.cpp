@@ -1,5 +1,6 @@
 #include "CRancherAbduction.h"
 #include "CXCharacter.h"
+#include "CUfo.h"
 
 void CRancherAbduction::Start(CXCharacter* parent)
 {
@@ -37,6 +38,8 @@ void CRancherAbduction::Collision(CCollider* m, CCollider* o)
 				//UFO‚ÌŠJŒû•”‚ÉG‚ê‚½ê‡
 				if (o->Tag() == ETag::EABDUCTION_HATCH)
 				{
+					CUfo* ufo = CUfo::Instance();
+					ufo->AbductedHumanCount(ufo->AbductedHumanCount() + 1);
 					mpParent->Enabled(false);
 					
 				}

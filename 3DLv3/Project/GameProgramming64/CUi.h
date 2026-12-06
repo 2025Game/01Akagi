@@ -27,6 +27,8 @@ public:
 	CUi();
 	//Time(時間)
 	void Time(int time);
+	//クリア目標数の設定
+	void SetTargetCount(int humanCount, int animalCount);
 	void Render();
 private:
 	float mPosY;	//高度　Y座標
@@ -42,5 +44,10 @@ private:
 	CTexture mHpBarTexture;    //HPゲージのバー
 	CTexture mCowTexture;      //牛アイコン
 	CTexture mHumanTexture;    //人アイコン
-	CTexture mRobotTexture;    //改造人間アイコン
+	CTexture mCyborgTexture;    //改造人間アイコン
+
+	//クリア目標数
+	int mTargetHumanCount;  //人間の目標人数
+	int mTargetAnimalCount; //動物の目標人数
+
 };

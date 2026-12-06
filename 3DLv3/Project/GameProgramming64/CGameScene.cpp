@@ -7,16 +7,18 @@
 #include "Paladin.h"
 #include "CUfo.h"
 #include "CRancher.h"
-
+#define TIME_LIMIT 1800 * 60  //制限時間 (秒数 * FPS)
+#define TARGET_HUMAN_COUNT 10  //人間の目標数
+#define TARGET_ANIMAL_COUNT 10 //動物の目標数
 //TODO:(後で消す)現状objファイルはシェーダを使っていないので描画が重い 
 //背景モデルデータの指定
 //#define MODEL_BACKGROUND "res\\sky.obj", "res\\sky.mtl"
 //#define MODEL_BACKGROUND "res\\WestTown\\WestTown.obj", "res\\WestTown\\WestTown.mtl"
 #define MODEL_BACKGROUND "res\\WestTown\\testWestTown.obj", "res\\WestTown\\testWestTown.mtl" //軽量版
 
-
 CGameScene::CGameScene()
 	: CSceneBase(EScene::eGame)
+	, mTime(TIME_LIMIT)
 {
 }
 CGameScene::~CGameScene()
@@ -53,7 +55,11 @@ void CGameScene::Load()
 	//カメラ位置の設定
 	CCamera::Instance()->Scale(CVector(0.0f, 1.0f, -7.0f));
 
+	//UIの生成
 	mpUi = new CUi();
+	//クリア目標人数の設定
+	mpUi->SetTargetCount(TARGET_HUMAN_COUNT, TARGET_ANIMAL_COUNT);
+	
 }
 void CGameScene::Update()
 {
@@ -79,6 +85,10 @@ void CGameScene::Update()
 
 	//コライダの描画
 	CCollisionManager::Instance()->Render();
+
+
+	//時間を減らす
+	mpUi->Time(mTime--);
 
 	//UIの描画
 	mpUi->Render();
