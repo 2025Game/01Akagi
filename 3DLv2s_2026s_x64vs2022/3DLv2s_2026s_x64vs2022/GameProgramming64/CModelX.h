@@ -9,6 +9,7 @@ class CMesh;	// CMeshクラスの宣言
 class CMaterial;	//マテリアルの宣言
 class CSkinWeights;	//スキンウェイトクラス
 class CAnimationSet; //アニメーションセットクラス
+class CAnimation; //アニメーションクラス
 
 
 
@@ -24,6 +25,7 @@ class CAnimationSet; //アニメーションセットクラス
 class CModelX {
 	friend CModelXFrame;
 	friend CAnimationSet;
+	friend CAnimation;
 public:
 	CModelX();
 	~CModelX();
@@ -37,6 +39,10 @@ public:
 	char* Token();
 	bool EOT(); // トークンが無くなったらtrue
 	void Render();
+
+	//フレーム名に該当するフレームのアドレスを返す
+	CModelXFrame* FindFrame(char* name);
+
 	
 private:
 	char* mpPointer;	//読み込み位置
@@ -51,12 +57,15 @@ private:
 //CModelXFrameクラスの定義
 class CModelXFrame {
 	friend CModelX;
+	friend CAnimation;
 public:
 	//コンストラクタ
 	CModelXFrame(CModelX* model);
 	//デストラクタ
 	~CModelXFrame();
 	void Render();
+
+	int Index();
 
 private:
 	std::vector<CModelXFrame*> mChild;  //子フレームの配列
@@ -126,8 +135,24 @@ public:
 private:
 	//アニメーションセット名
 	char* mpName;
+	//アニメーション
+	std::vector<CAnimation*> mAnimation;
+
 };
 
+/*
+ CAnimation
+ アニメーションクラス
+*/
+class CAnimation {
+	friend CAnimationSet;
+public:
+	CAnimation(CModelX* model);
+	~CAnimation();
+private:
+	char* mpFrameName;//フレーム名
+	int mFrameIndex;	//フレーム番号
+};
 
 
 #endif
