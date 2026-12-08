@@ -9,7 +9,7 @@ public:
 	//コンストラクタ
 	CSceneBase(EScene scene);
 	//デストラクタ
-	virtual ~CSceneBase() {};
+	virtual ~CSceneBase();
 	//シーン読み込み処理(継承先で実装)
 	virtual void Load() = 0;
 	//シーン更新処理(継承先で実装)

@@ -7,6 +7,7 @@
 #include "CXPlayer.h"
 #include "CColliderMesh.h"
 #include "CUi.h"
+#include "CInput.h"
 //ƒQ[ƒ€ƒV[ƒ“
 class CGameScene :public CSceneBase
 {
@@ -28,6 +29,8 @@ private:
 
 	CUi* mpUi;
 	int mTime;  //§ŒÀŠÔ
+
+	CInput mInput;
 
 };
 #endif

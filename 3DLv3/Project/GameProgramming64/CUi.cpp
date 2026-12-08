@@ -111,7 +111,7 @@ void CUi::Render()
 		HUMAN_TEXCOORD
 	);
 
-	CVector cow_pos = CVector(WINDOW_WIDTH - UI_TIPSIZE * 2 - 40.0f, WINDOW_HEIGHT - UI_TIPSIZE, 0.0f);
+	CVector cow_pos = CVector(WINDOW_WIDTH - UI_TIPSIZE * 2 - 50.0f, WINDOW_HEIGHT - UI_TIPSIZE, 0.0f);
 	CVector cow_size = CVector(UI_TIPSIZE, UI_TIPSIZE, 0.0f);
 	//ãçÉAÉCÉRÉìÇÃï`âÊ
 	mCowTexture.DrawImage(

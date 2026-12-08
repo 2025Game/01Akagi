@@ -69,7 +69,7 @@ void CUfoAbduction::Update()
 		if (t < 1.0f)
 		{
 			CVector p = CCamera::Instance()->Position();
-			//カメラの位置をプレイヤーの位置から、少し上にする
+			//カメラの位置をプレイヤーの位置から、少し上に移動させていく
 			CCamera::Instance()->Position((Utility::lerp(mCameraStartPos, ABDUCTION_CAMERA_POS, t)));
 			CCamera::Instance()->LookAt(CVector(0.0f, 0.0f, 0.0f));
 			

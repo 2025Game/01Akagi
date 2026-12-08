@@ -16,6 +16,8 @@ public:
 
 	//タスクの削除
 	void Delete();
+	//すべてのタスクを削除
+	void DeleteAll();
 
 	//リストから削除
 	//Remove(タスクのポインタ)

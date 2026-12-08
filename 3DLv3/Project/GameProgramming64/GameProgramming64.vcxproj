@@ -41,6 +41,8 @@
     <ClCompile Include="CEnemy3.cpp" />
     <ClCompile Include="CFont.cpp" />
     <ClCompile Include="CGame.cpp" />
+    <ClCompile Include="CGameClearScene.cpp" />
+    <ClCompile Include="CGameOverScene.cpp" />
     <ClCompile Include="CGameScene.cpp" />
     <ClCompile Include="CInput.cpp" />
     <ClCompile Include="CMaterial.cpp" />
@@ -63,6 +65,7 @@
     <ClCompile Include="CRancherWalk.cpp" />
     <ClCompile Include="CRectangle.cpp" />
     <ClCompile Include="CSceneBase.cpp" />
+    <ClCompile Include="CSceneManager.cpp" />
     <ClCompile Include="CShader.cpp" />
     <ClCompile Include="CShadowMap.cpp" />
     <ClCompile Include="CShadowShader.cpp" />
@@ -112,6 +115,8 @@
     <ClInclude Include="CEnemy3.h" />
     <ClInclude Include="CFont.h" />
     <ClInclude Include="CGame.h" />
+    <ClInclude Include="CGameClearScene.h" />
+    <ClInclude Include="CGameOverScene.h" />
     <ClInclude Include="CGameScene.h" />
     <ClInclude Include="CInput.h" />
     <ClInclude Include="CMaterial.h" />
@@ -136,6 +141,7 @@
     <ClInclude Include="CRancherWalk.h" />
     <ClInclude Include="CRectangle.h" />
     <ClInclude Include="CSceneBase.h" />
+    <ClInclude Include="CSceneManager.h" />
     <ClInclude Include="CShader.h" />
     <ClInclude Include="CShadowMap.h" />
     <ClInclude Include="CShadowShader.h" />

@@ -20,6 +20,18 @@ void CTaskManager::Delete() {
 	}
 }
 
+void CTaskManager::DeleteAll()
+{
+	//先頭から最後まで繰り返し
+	CTask* task = mHead.mpNext;
+	while (task->mpNext) {
+		CTask* del = task;
+		//次へ
+		task = task->mpNext;
+		delete del;
+	}
+}
+
 
 void CTaskManager::Remove(CTask* task) {
 	//タスクの前の次を、タスクの次にする
@@ -30,6 +42,7 @@ void CTaskManager::Remove(CTask* task) {
 
 CTaskManager::~CTaskManager()
 {
+	DeleteAll();
 }
 //リストに追加
 //Add(タスクのポインタ)

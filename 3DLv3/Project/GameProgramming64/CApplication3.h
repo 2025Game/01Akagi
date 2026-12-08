@@ -11,7 +11,6 @@ public:
 	void Start();
 	void Update();
 private:
-	//シーンのインスタンスを保持するスマートポインタ
-	std::unique_ptr<CSceneBase> mpScene;
+
 };
 #endif

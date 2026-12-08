@@ -39,9 +39,9 @@ void CRancherAbduction::Collision(CCollider* m, CCollider* o)
 				if (o->Tag() == ETag::EABDUCTION_HATCH)
 				{
 					CUfo* ufo = CUfo::Instance();
-					ufo->AbductedHumanCount(ufo->AbductedHumanCount() + 1);
 					mpParent->Enabled(false);
-					
+					ufo->AbductedHumanCount(ufo->AbductedHumanCount() + 1);
+
 				}
 
 			}

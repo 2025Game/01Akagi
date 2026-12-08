@@ -25,7 +25,7 @@ CUfo::CUfo() //TODO:UFOにぴったりのコライダーを考える
 	, mAttackCapsule(this, &mMatrix, CVector(0.0f, 3.5f, 0.0f), CVector(0.0f, 3.5f, 50.0f), 5.0f)
 	, mHp(MAX_HP)
 {
-
+	
 	mBottomCollider[0].Set(
 		this,
 		&mMatrix,
@@ -184,6 +184,7 @@ void CUfo::Collision()
 	);
 
 	mBottomCollider[0].ChangePriority();
+	
 	mBottomCollider[1].ChangePriority();
 	CCollisionManager::Instance()->Collision(
 		&mBottomCollider[0], COLLISIONRANGE
@@ -191,6 +192,7 @@ void CUfo::Collision()
 	CCollisionManager::Instance()->Collision(
 		&mBottomCollider[1], COLLISIONRANGE
 	);
+	
 	mAttackCapsule.ChangePriority();
 	CCollisionManager::Instance()->Collision(
 		&mAttackCapsule, COLLISIONRANGE

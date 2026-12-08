@@ -6,5 +6,7 @@ enum class EScene
 	eNone,//どのシーンにも所属していない
 	eTitle, //タイトルシーン
 	eGame,//ゲームシーン
+	eOver, //ゲームオーバーシーン
+	eClear //ゲームクリアシーン
 };
 #endif

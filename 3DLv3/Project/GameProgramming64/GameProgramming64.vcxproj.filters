@@ -22,12 +22,6 @@
     <Filter Include="ソース ファイル\BaseSystem\Scene">
       <UniqueIdentifier>{75c59bd8-9d06-4d0c-a958-019cc83a6c1b}</UniqueIdentifier>
     </Filter>
-    <Filter Include="ソース ファイル\Game">
-      <UniqueIdentifier>{e2116a37-68fc-48a9-bd9f-b1be121094b2}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="ソース ファイル\Game\Scene">
-      <UniqueIdentifier>{1b348f70-40c6-454c-b454-766e20d205f6}</UniqueIdentifier>
-    </Filter>
     <Filter Include="ソース ファイル\BaseSystem\Model">
       <UniqueIdentifier>{ee9a398b-ab59-433b-931f-0f2607923741}</UniqueIdentifier>
     </Filter>
@@ -37,29 +31,35 @@
     <Filter Include="ソース ファイル\BaseSystem\Object\Character">
       <UniqueIdentifier>{cd141261-8358-49f2-9b48-4497f7306e1f}</UniqueIdentifier>
     </Filter>
-    <Filter Include="ソース ファイル\Game\Character">
-      <UniqueIdentifier>{0be70c8e-61dc-4fa3-aa35-03af8c7c032a}</UniqueIdentifier>
-    </Filter>
     <Filter Include="ソース ファイル\BaseSystem\Collider">
       <UniqueIdentifier>{e69a0d2a-a8c0-4183-97d9-be2df1d49c9e}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="ソース ファイル\Game\Character\Player">
-      <UniqueIdentifier>{0ebcf68b-3b24-4dbf-9fa9-3fbe411c342b}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="ソース ファイル\Game\Character\Paladin">
-      <UniqueIdentifier>{9b722fb7-88c1-4c64-a790-27edabff25c7}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="ソース ファイル\Game\Character\UFO">
-      <UniqueIdentifier>{c7a17f3c-269a-46cb-b65d-252718283245}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="ソース ファイル\Game\Character\Rancher">
-      <UniqueIdentifier>{632292de-c072-45fc-af6b-d3015459adab}</UniqueIdentifier>
     </Filter>
     <Filter Include="ソース ファイル\BaseSystem\Scene\Task">
       <UniqueIdentifier>{32f39e1a-f8df-4d98-bb8f-d7f79c8c726b}</UniqueIdentifier>
     </Filter>
     <Filter Include="ソース ファイル\BaseSystem\Object\Camera">
       <UniqueIdentifier>{6c3484cf-a400-478b-aba7-2fad36341af6}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ソース ファイル\BaseSystem\Scene\Game">
+      <UniqueIdentifier>{e2116a37-68fc-48a9-bd9f-b1be121094b2}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ソース ファイル\BaseSystem\Scene\Game\Scene">
+      <UniqueIdentifier>{1b348f70-40c6-454c-b454-766e20d205f6}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ソース ファイル\BaseSystem\Scene\Game\Character">
+      <UniqueIdentifier>{0be70c8e-61dc-4fa3-aa35-03af8c7c032a}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ソース ファイル\BaseSystem\Scene\Game\Character\Player">
+      <UniqueIdentifier>{0ebcf68b-3b24-4dbf-9fa9-3fbe411c342b}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ソース ファイル\BaseSystem\Scene\Game\Character\Paladin">
+      <UniqueIdentifier>{9b722fb7-88c1-4c64-a790-27edabff25c7}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ソース ファイル\BaseSystem\Scene\Game\Character\UFO">
+      <UniqueIdentifier>{c7a17f3c-269a-46cb-b65d-252718283245}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ソース ファイル\BaseSystem\Scene\Game\Character\Rancher">
+      <UniqueIdentifier>{632292de-c072-45fc-af6b-d3015459adab}</UniqueIdentifier>
     </Filter>
   </ItemGroup>
   <ItemGroup>
@@ -133,10 +133,10 @@
       <Filter>ソース ファイル\BaseSystem\Scene</Filter>
     </ClCompile>
     <ClCompile Include="CTitleScene.cpp">
-      <Filter>ソース ファイル\Game\Scene</Filter>
+      <Filter>ソース ファイル\BaseSystem\Scene\Game\Scene</Filter>
     </ClCompile>
     <ClCompile Include="CApplication3.cpp">
-      <Filter>ソース ファイル\Game</Filter>
+      <Filter>ソース ファイル\BaseSystem\Scene\Game</Filter>
     </ClCompile>
     <ClCompile Include="CMaterial.cpp">
       <Filter>ソース ファイル\BaseSystem\Model</Filter>
@@ -151,7 +151,7 @@
       <Filter>ソース ファイル\BaseSystem\Object\Character</Filter>
     </ClCompile>
     <ClCompile Include="CGameScene.cpp">
-      <Filter>ソース ファイル\Game\Scene</Filter>
+      <Filter>ソース ファイル\BaseSystem\Scene\Game\Scene</Filter>
     </ClCompile>
     <ClCompile Include="CTaskManager.cpp">
       <Filter>ソース ファイル\BaseSystem\Scene\Task</Filter>
@@ -190,22 +190,22 @@
       <Filter>ソース ファイル\BaseSystem\Collider</Filter>
     </ClCompile>
     <ClCompile Include="CXPlayer.cpp">
-      <Filter>ソース ファイル\Game\Character\Player</Filter>
+      <Filter>ソース ファイル\BaseSystem\Scene\Game\Character\Player</Filter>
     </ClCompile>
     <ClCompile Include="CXPlayerIdle.cpp">
-      <Filter>ソース ファイル\Game\Character\Player</Filter>
+      <Filter>ソース ファイル\BaseSystem\Scene\Game\Character\Player</Filter>
     </ClCompile>
     <ClCompile Include="CPlayerWalk.cpp">
-      <Filter>ソース ファイル\Game\Character\Player</Filter>
+      <Filter>ソース ファイル\BaseSystem\Scene\Game\Character\Player</Filter>
     </ClCompile>
     <ClCompile Include="CPlayerAttack.cpp">
-      <Filter>ソース ファイル\Game\Character\Player</Filter>
+      <Filter>ソース ファイル\BaseSystem\Scene\Game\Character\Player</Filter>
     </ClCompile>
     <ClCompile Include="CPlayerJump.cpp">
-      <Filter>ソース ファイル\Game\Character\Player</Filter>
+      <Filter>ソース ファイル\BaseSystem\Scene\Game\Character\Player</Filter>
     </ClCompile>
     <ClCompile Include="CCube.cpp">
-      <Filter>ソース ファイル\Game\Character</Filter>
+      <Filter>ソース ファイル\BaseSystem\Scene\Game\Character</Filter>
     </ClCompile>
     <ClCompile Include="CTransform.cpp">
       <Filter>ソース ファイル\BaseSystem\Object</Filter>
@@ -214,58 +214,67 @@
       <Filter>ソース ファイル\BaseSystem\Collider</Filter>
     </ClCompile>
     <ClCompile Include="Paladin.cpp">
-      <Filter>ソース ファイル\Game\Character\Paladin</Filter>
+      <Filter>ソース ファイル\BaseSystem\Scene\Game\Character\Paladin</Filter>
     </ClCompile>
     <ClCompile Include="CPaladinIdle.cpp">
-      <Filter>ソース ファイル\Game\Character\Paladin</Filter>
+      <Filter>ソース ファイル\BaseSystem\Scene\Game\Character\Paladin</Filter>
     </ClCompile>
     <ClCompile Include="CPaladinDamage.cpp">
-      <Filter>ソース ファイル\Game\Character\Paladin</Filter>
+      <Filter>ソース ファイル\BaseSystem\Scene\Game\Character\Paladin</Filter>
     </ClCompile>
     <ClCompile Include="CInput.cpp">
       <Filter>ソース ファイル</Filter>
     </ClCompile>
     <ClCompile Include="CUfo.cpp">
-      <Filter>ソース ファイル\Game\Character\UFO</Filter>
+      <Filter>ソース ファイル\BaseSystem\Scene\Game\Character\UFO</Filter>
     </ClCompile>
     <ClCompile Include="CUfoIdle.cpp">
-      <Filter>ソース ファイル\Game\Character\UFO</Filter>
+      <Filter>ソース ファイル\BaseSystem\Scene\Game\Character\UFO</Filter>
     </ClCompile>
     <ClCompile Include="CUfoMove.cpp">
-      <Filter>ソース ファイル\Game\Character\UFO</Filter>
+      <Filter>ソース ファイル\BaseSystem\Scene\Game\Character\UFO</Filter>
     </ClCompile>
     <ClCompile Include="CUfoMoveFast.cpp">
-      <Filter>ソース ファイル\Game\Character\UFO</Filter>
+      <Filter>ソース ファイル\BaseSystem\Scene\Game\Character\UFO</Filter>
     </ClCompile>
     <ClCompile Include="CRancher.cpp">
-      <Filter>ソース ファイル\Game\Character\Rancher</Filter>
+      <Filter>ソース ファイル\BaseSystem\Scene\Game\Character\Rancher</Filter>
     </ClCompile>
     <ClCompile Include="CRancherIdle.cpp">
-      <Filter>ソース ファイル\Game\Character\Rancher</Filter>
+      <Filter>ソース ファイル\BaseSystem\Scene\Game\Character\Rancher</Filter>
     </ClCompile>
     <ClCompile Include="CRancherWalk.cpp">
-      <Filter>ソース ファイル\Game\Character\Rancher</Filter>
+      <Filter>ソース ファイル\BaseSystem\Scene\Game\Character\Rancher</Filter>
     </ClCompile>
     <ClCompile Include="CRancherAttack.cpp">
-      <Filter>ソース ファイル\Game\Character\Rancher</Filter>
+      <Filter>ソース ファイル\BaseSystem\Scene\Game\Character\Rancher</Filter>
     </ClCompile>
     <ClCompile Include="CUfoAbduction.cpp">
-      <Filter>ソース ファイル\Game\Character\UFO</Filter>
+      <Filter>ソース ファイル\BaseSystem\Scene\Game\Character\UFO</Filter>
     </ClCompile>
     <ClCompile Include="CRancherAbduction.cpp">
-      <Filter>ソース ファイル\Game\Character\Rancher</Filter>
+      <Filter>ソース ファイル\BaseSystem\Scene\Game\Character\Rancher</Filter>
     </ClCompile>
     <ClCompile Include="CUfoAttack.cpp">
-      <Filter>ソース ファイル\Game\Character\UFO</Filter>
+      <Filter>ソース ファイル\BaseSystem\Scene\Game\Character\UFO</Filter>
     </ClCompile>
     <ClCompile Include="CRancherDamage.cpp">
-      <Filter>ソース ファイル\Game\Character\Rancher</Filter>
+      <Filter>ソース ファイル\BaseSystem\Scene\Game\Character\Rancher</Filter>
     </ClCompile>
     <ClCompile Include="CCamera.cpp">
       <Filter>ソース ファイル\BaseSystem\Object\Camera</Filter>
     </ClCompile>
     <ClCompile Include="CUfoDamage.cpp">
-      <Filter>ソース ファイル\Game\Character\UFO</Filter>
+      <Filter>ソース ファイル\BaseSystem\Scene\Game\Character\UFO</Filter>
+    </ClCompile>
+    <ClCompile Include="CGameOverScene.cpp">
+      <Filter>ソース ファイル\BaseSystem\Scene\Game\Scene</Filter>
+    </ClCompile>
+    <ClCompile Include="CGameClearScene.cpp">
+      <Filter>ソース ファイル\BaseSystem\Scene\Game\Scene</Filter>
+    </ClCompile>
+    <ClCompile Include="CSceneManager.cpp">
+      <Filter>ソース ファイル\BaseSystem\Scene</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
@@ -345,10 +354,10 @@
       <Filter>ソース ファイル\BaseSystem\Scene</Filter>
     </ClInclude>
     <ClInclude Include="CTitleScene.h">
-      <Filter>ソース ファイル\Game\Scene</Filter>
+      <Filter>ソース ファイル\BaseSystem\Scene\Game\Scene</Filter>
     </ClInclude>
     <ClInclude Include="CApplication3.h">
-      <Filter>ソース ファイル\Game</Filter>
+      <Filter>ソース ファイル\BaseSystem\Scene\Game</Filter>
     </ClInclude>
     <ClInclude Include="CMaterial.h">
       <Filter>ソース ファイル\BaseSystem\Model</Filter>
@@ -366,7 +375,7 @@
       <Filter>ソース ファイル\BaseSystem\Object\Character</Filter>
     </ClInclude>
     <ClInclude Include="CGameScene.h">
-      <Filter>ソース ファイル\Game\Scene</Filter>
+      <Filter>ソース ファイル\BaseSystem\Scene\Game\Scene</Filter>
     </ClInclude>
     <ClInclude Include="CTask.h">
       <Filter>ソース ファイル\BaseSystem\Scene\Task</Filter>
@@ -408,25 +417,25 @@
       <Filter>ソース ファイル\BaseSystem\Collider</Filter>
     </ClInclude>
     <ClInclude Include="CXPlayer.h">
-      <Filter>ソース ファイル\Game\Character\Player</Filter>
+      <Filter>ソース ファイル\BaseSystem\Scene\Game\Character\Player</Filter>
     </ClInclude>
     <ClInclude Include="CXPlayerIdle.h">
-      <Filter>ソース ファイル\Game\Character\Player</Filter>
+      <Filter>ソース ファイル\BaseSystem\Scene\Game\Character\Player</Filter>
     </ClInclude>
     <ClInclude Include="CState.h">
-      <Filter>ソース ファイル\Game\Character</Filter>
+      <Filter>ソース ファイル\BaseSystem\Scene\Game\Character</Filter>
     </ClInclude>
     <ClInclude Include="CPlayerWalk.h">
-      <Filter>ソース ファイル\Game\Character\Player</Filter>
+      <Filter>ソース ファイル\BaseSystem\Scene\Game\Character\Player</Filter>
     </ClInclude>
     <ClInclude Include="CPlayerAttack.h">
-      <Filter>ソース ファイル\Game\Character\Player</Filter>
+      <Filter>ソース ファイル\BaseSystem\Scene\Game\Character\Player</Filter>
     </ClInclude>
     <ClInclude Include="CPlayerJump.h">
-      <Filter>ソース ファイル\Game\Character\Player</Filter>
+      <Filter>ソース ファイル\BaseSystem\Scene\Game\Character\Player</Filter>
     </ClInclude>
     <ClInclude Include="CCube.h">
-      <Filter>ソース ファイル\Game\Character</Filter>
+      <Filter>ソース ファイル\BaseSystem\Scene\Game\Character</Filter>
     </ClInclude>
     <ClInclude Include="CTransform.h">
       <Filter>ソース ファイル\BaseSystem\Object</Filter>
@@ -435,55 +444,55 @@
       <Filter>ソース ファイル\BaseSystem\Collider</Filter>
     </ClInclude>
     <ClInclude Include="Paladin.h">
-      <Filter>ソース ファイル\Game\Character\Paladin</Filter>
+      <Filter>ソース ファイル\BaseSystem\Scene\Game\Character\Paladin</Filter>
     </ClInclude>
     <ClInclude Include="CPaladinIdle.h">
-      <Filter>ソース ファイル\Game\Character\Paladin</Filter>
+      <Filter>ソース ファイル\BaseSystem\Scene\Game\Character\Paladin</Filter>
     </ClInclude>
     <ClInclude Include="CPaladinDamage.h">
-      <Filter>ソース ファイル\Game\Character\Paladin</Filter>
+      <Filter>ソース ファイル\BaseSystem\Scene\Game\Character\Paladin</Filter>
     </ClInclude>
     <ClInclude Include="CInput.h">
       <Filter>ヘッダー ファイル</Filter>
     </ClInclude>
     <ClInclude Include="CUfo.h">
-      <Filter>ソース ファイル\Game\Character\UFO</Filter>
+      <Filter>ソース ファイル\BaseSystem\Scene\Game\Character\UFO</Filter>
     </ClInclude>
     <ClInclude Include="CUfoIdle.h">
-      <Filter>ソース ファイル\Game\Character\UFO</Filter>
+      <Filter>ソース ファイル\BaseSystem\Scene\Game\Character\UFO</Filter>
     </ClInclude>
     <ClInclude Include="CUfoMove.h">
-      <Filter>ソース ファイル\Game\Character\UFO</Filter>
+      <Filter>ソース ファイル\BaseSystem\Scene\Game\Character\UFO</Filter>
     </ClInclude>
     <ClInclude Include="CUfoMoveFast.h">
-      <Filter>ソース ファイル\Game\Character\UFO</Filter>
+      <Filter>ソース ファイル\BaseSystem\Scene\Game\Character\UFO</Filter>
     </ClInclude>
     <ClInclude Include="CRancher.h">
-      <Filter>ソース ファイル\Game\Character\Rancher</Filter>
+      <Filter>ソース ファイル\BaseSystem\Scene\Game\Character\Rancher</Filter>
     </ClInclude>
     <ClInclude Include="CRancherIdle.h">
-      <Filter>ソース ファイル\Game\Character\Rancher</Filter>
+      <Filter>ソース ファイル\BaseSystem\Scene\Game\Character\Rancher</Filter>
     </ClInclude>
     <ClInclude Include="CRancherWalk.h">
-      <Filter>ソース ファイル\Game\Character\Rancher</Filter>
+      <Filter>ソース ファイル\BaseSystem\Scene\Game\Character\Rancher</Filter>
     </ClInclude>
     <ClInclude Include="Utility.h">
       <Filter>ソース ファイル\Lib</Filter>
     </ClInclude>
     <ClInclude Include="CRancherAttack.h">
-      <Filter>ソース ファイル\Game\Character\Rancher</Filter>
+      <Filter>ソース ファイル\BaseSystem\Scene\Game\Character\Rancher</Filter>
     </ClInclude>
     <ClInclude Include="CUfoAbduction.h">
-      <Filter>ソース ファイル\Game\Character\UFO</Filter>
+      <Filter>ソース ファイル\BaseSystem\Scene\Game\Character\UFO</Filter>
     </ClInclude>
     <ClInclude Include="CRancherAbduction.h">
-      <Filter>ソース ファイル\Game\Character\Rancher</Filter>
+      <Filter>ソース ファイル\BaseSystem\Scene\Game\Character\Rancher</Filter>
     </ClInclude>
     <ClInclude Include="CUfoAttack.h">
-      <Filter>ソース ファイル\Game\Character\UFO</Filter>
+      <Filter>ソース ファイル\BaseSystem\Scene\Game\Character\UFO</Filter>
     </ClInclude>
     <ClInclude Include="CRancherDamage.h">
-      <Filter>ソース ファイル\Game\Character\Rancher</Filter>
+      <Filter>ソース ファイル\BaseSystem\Scene\Game\Character\Rancher</Filter>
     </ClInclude>
     <ClInclude Include="CCamera.h">
       <Filter>ソース ファイル\BaseSystem\Object\Camera</Filter>
@@ -492,7 +501,16 @@
       <Filter>ソース ファイル\BaseSystem\Object\Camera</Filter>
     </ClInclude>
     <ClInclude Include="CUfoDamage.h">
-      <Filter>ソース ファイル\Game\Character\UFO</Filter>
+      <Filter>ソース ファイル\BaseSystem\Scene\Game\Character\UFO</Filter>
+    </ClInclude>
+    <ClInclude Include="CGameOverScene.h">
+      <Filter>ソース ファイル\BaseSystem\Scene\Game\Scene</Filter>
+    </ClInclude>
+    <ClInclude Include="CGameClearScene.h">
+      <Filter>ソース ファイル\BaseSystem\Scene\Game\Scene</Filter>
+    </ClInclude>
+    <ClInclude Include="CSceneManager.h">
+      <Filter>ソース ファイル\BaseSystem\Scene</Filter>
     </ClInclude>
   </ItemGroup>
 </Project>

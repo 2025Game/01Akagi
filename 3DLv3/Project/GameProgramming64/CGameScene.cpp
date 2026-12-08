@@ -1,6 +1,7 @@
 #include "CGameScene.h"
 #include "CCharacter3.h"
 #include "CTaskManager.h"
+#include "CSceneManager.h"
 #include "CCollisionManager.h"
 #include "CCube.h"
 #include "CCamera.h"
@@ -92,5 +93,11 @@ void CGameScene::Update()
 
 	//UI‚Ì•`‰æ
 	mpUi->Render();
+
+	//TODO:ƒeƒXƒg
+	if (mInput.Key(VK_RETURN))
+	{
+		CSceneManager::Instance()->ChangeScene(EScene::eOver);
+	}
 }
 
