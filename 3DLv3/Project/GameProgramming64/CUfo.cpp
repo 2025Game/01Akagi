@@ -1,5 +1,6 @@
 #include "CUfo.h"
 #include "CCollisionManager.h"
+#include "CSceneManager.h"
 #include "CCamera.h"
 #include "CEffect.h"
 
@@ -142,13 +143,24 @@ void CUfo::Collision(CCollider* m, CCollider* o)
 		if (m == &mAttackCapsule) { return; } //攻撃用コライダは判定しない
 		if (o->Type() == CCollider::EType::ETRIANGLE)
 		{
+			
+
 			CVector adjust;//調整用ベクトル
-			if (CCollider::CollisionTriangleCapsule(o, m, &adjust));
+			if (CCollider::CollisionTriangleCapsule(o, m, &adjust))
 			{
 				//位置の更新(mPosition + adjust)
 				//現在でのワールド座標の位置
 				mPosition = (CVector() * mMatrix + adjust);
+
+				//ステージのコライダならばダメージを与えてノックバックさせる
+				if (o->Tag() == ETag::EFIELD 
+					&& mpState->State() != EState::EDAMAGE)
+				{
+					TakeDamage(1);
+					Knockback(adjust.Normalize(), 2.0f, 10);
+				}
 			}
+
 
 			//行列の更新
 			CTransform::Update();
@@ -218,8 +230,14 @@ void CUfo::TakeDamage(int damage)
 {
 	mHp -= damage;
 	printf("HP:%d\n", mHp);
+
+	if (mHp <= 0)
+	{
+		CSceneManager::Instance()->ChangeScene(EScene::eOver);
+	}
 }
 
+//ノックバックさせる
 void CUfo::Knockback(const CVector& dir, float power, int time)
 {
 

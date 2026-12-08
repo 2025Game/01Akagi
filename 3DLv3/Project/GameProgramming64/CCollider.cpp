@@ -446,6 +446,7 @@ bool CCollider::CollisionTriangleCapsule(CCollider* triangle, CCollider* c, CVec
 	v0 = triangle->mV[0] * *triangle->mpMatrix;
 	v1 = triangle->mV[1] * *triangle->mpMatrix;
 	v2 = triangle->mV[2] * *triangle->mpMatrix;
+
 	return CollisionTriangleCapsule(v0, v1, v2, c->mV[0], c->mV[1], c->mRadius, adjust);
 }
 CCollider::EType CCollider::Type()

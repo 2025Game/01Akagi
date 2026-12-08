@@ -4,7 +4,7 @@
 CUfoDamage::CUfoDamage()
 	: mKnockbackDir(0.0f,0.0f,0.0f)
 	, mKnockbackPower(0.0f)
-	, mTime(15)
+	, mKnockbackTime(0)
 {
 }
 
@@ -12,12 +12,12 @@ void CUfoDamage::Start(CXCharacter* parent)
 {//親のポインタを保存
 	mpParent = parent;
 
-	mState = EState::EDAMAGE; //状態の種類をアブダクション中にする
+	mState = EState::EDAMAGE; //状態の種類をダメージ状態にする
 }
 
 void CUfoDamage::Update()
 {
-	if (mTime-- > 0)
+	if (mKnockbackTime-- > 0)
 	{
 		CVector p = mpParent->Position();
 		
@@ -27,16 +27,17 @@ void CUfoDamage::Update()
 	else
 	{
 		mState = EState::EIDLE;
-		mTime = 0;
+		mKnockbackTime = 0;
 	}
 	
 }
 
+//ノックバックの設定をする
 void CUfoDamage::SetKnockback(const CVector& dir, const float power, const int time)
 {
 	mKnockbackDir = dir;
 	mKnockbackPower = power;
-	mTime = time;
+	mKnockbackTime = time;
 }
 
 

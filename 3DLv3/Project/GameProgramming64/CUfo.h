@@ -9,7 +9,7 @@
 #include "CUfoAbduction.h"
 #include "CUfoAttack.h"
 #include "CUfoDamage.h"
-#define MAX_HP 11
+#define MAX_HP 5
 
 
 class CUfo : public CXCharacter

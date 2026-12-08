@@ -94,10 +94,5 @@ void CGameScene::Update()
 	//UI‚Ì•`‰æ
 	mpUi->Render();
 
-	//TODO:ƒeƒXƒg
-	if (mInput.Key(VK_RETURN))
-	{
-		CSceneManager::Instance()->ChangeScene(EScene::eOver);
-	}
 }
 

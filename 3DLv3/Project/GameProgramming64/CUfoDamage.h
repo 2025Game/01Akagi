@@ -13,7 +13,7 @@ public:
 
 	void SetKnockback(const CVector& dir, const float power, const int time);
 private:
-	int mTime;
+	int mKnockbackTime;     //ノックバックする時間
 	CVector mKnockbackDir;  //ノックバックする方向
 	float mKnockbackPower;  //ノックバックする力の大きさ
 

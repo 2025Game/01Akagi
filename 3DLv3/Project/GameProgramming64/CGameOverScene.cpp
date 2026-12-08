@@ -45,7 +45,7 @@ void CGameOverScene::Update()
 
 	if (mInput.Key(VK_RETURN) && mTime <= 0)
 	{
-		CSceneManager::Instance()->ChangeScene(EScene::eClear);
+		CSceneManager::Instance()->ChangeScene(EScene::eGame);
 	}
 
 	if (mTime > 0)

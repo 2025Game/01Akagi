@@ -51,7 +51,7 @@ CBullet::CBullet()
 	, mCollider(this, &mMatrix, CVector(0.0f, 0.0f, 0.0f), 1.0f)
 {
 	mCollider.Tag(ETag::EBULLET);
-	mCollider.AddHitTag(ETag::ENONE);   //フィールド(その他もろもろのタグ)
+	mCollider.AddHitTag(ETag::EFIELD);  //フィールド
 	mCollider.AddHitTag(ETag::EUFO);    //UFOのタグ
 }
 

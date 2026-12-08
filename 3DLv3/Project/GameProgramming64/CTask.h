@@ -6,6 +6,7 @@ class CCollisionManager;
 //識別タグ
 enum class ETag {
 	ENONE, //未設定
+	EFIELD, //フィールド
 	EUFO, //プレイヤー
 	EUFO_ATTACK_BEAM, //UFOの攻撃
 	EABDUCTION_HATCH, //UFOの開口部
