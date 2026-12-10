@@ -40,7 +40,7 @@ void CRancherAbduction::Collision(CCollider* m, CCollider* o)
 				{
 					CUfo* ufo = CUfo::Instance();
 					mpParent->Enabled(false);
-					ufo->AbductedHumanCount(ufo->AbductedHumanCount() + 1);
+					ufo->AbductedHumanCount(ufo->AbductedHumanCount() + 20);
 
 				}
 

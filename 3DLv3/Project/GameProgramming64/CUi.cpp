@@ -16,6 +16,10 @@
 #define CYBORG_TEX "UI\\Cyborg.png"
 #define CYBORG_TEXCOORD 0, 64, 64, 0
 #define CYBORG_TIPSIZE 50.0f
+#define CYBORG_GAUGE_FRAME_TEX "UI\\Cyborg_Frame.png"
+#define CYBORG_GAUGE_BAR_TEX   "UI\\Cyborg_Bar.png"
+#define CYBORG_GAUGE_FRAME_TEXCOORD  0, 268, 14, 0 
+#define CYBORG_GAUGE_BAR_TEXCOORD  0, 264, 10, 0 
 
 
 void CUi::Enemy(int enemy)
@@ -46,7 +50,10 @@ CUi::CUi()
 	mHumanTexture.Load(HUMAN_TEX);
 	//改造人間アイコンのロード
 	mCyborgTexture.Load(CYBORG_TEX);
-
+	//改造人間ゲージのフレーム
+	mCyborgFrameTexture.Load(CYBORG_GAUGE_FRAME_TEX);
+	//改造人間ゲージのバー
+	mCyborgBarTexture.Load(CYBORG_GAUGE_BAR_TEX);
 	
 }
 
@@ -70,20 +77,20 @@ void CUi::Render()
 	//TODO: ゲージクラスの作成(動画を確認)
 	float PlayerHpRaito = (float)CUfo::Instance()->HP() / (float)MAX_HP;
 	//mHpTexture.DrawImage(5.0f, Utility::lerp(5.0f, 400.0f, PlayerHp), 570.0f, 585.0f, PLAYER_HP_TEXCOORD);
-	CVector frame_pos = CVector(5.0f, 570.0f, 0.0f);
-	CVector frame_size = CVector(395.0f, 29.0f, 0.0f);
+	CVector HP_frame_pos = CVector(5.0f, 570.0f, 0.0f);
+	CVector HP_frame_size = CVector(395.0f, 29.0f, 0.0f);
 	//HPフレームの描画
 	mHpFrameTexture.DrawImage(
-		frame_pos.X(),
-		frame_pos.X() + frame_size.X(),
-		frame_pos.Y(),
-		frame_pos.Y() + frame_size.Y(),
+		HP_frame_pos.X(),
+		HP_frame_pos.X() + HP_frame_size.X(),
+		HP_frame_pos.Y(),
+		HP_frame_pos.Y() + HP_frame_size.Y(),
 		PLAYER_HP_FRAME_TEXCOORD
 
 		);
-	CVector bar_pos =  frame_pos + CVector(4.0f, 2.0f, 0.0f);
-	CVector bar_size = CVector(389.0f, 24.0f, 0.0f);
-	bar_size.X(bar_size.X() * PlayerHpRaito);
+	CVector HP_bar_pos =  HP_frame_pos + CVector(4.0f, 2.0f, 0.0f);
+	CVector HP_bar_size = CVector(389.0f, 24.0f, 0.0f);
+	HP_bar_size.X(HP_bar_size.X() * PlayerHpRaito);
 	
 	//ライフの量に応じて色を変える
 	CVector color = CVector(0.0f, 1.0f, 0.0f);
@@ -92,10 +99,10 @@ void CUi::Render()
 	mHpBarTexture.SetColor(color);
 	//HPバーの描画
 	mHpBarTexture.DrawImage(
-		bar_pos.X(),
-		bar_pos.X() + bar_size.X(),
-		bar_pos.Y(),
-		bar_pos.Y() + bar_size.Y(),
+		HP_bar_pos.X(),
+		HP_bar_pos.X() + HP_bar_size.X(),
+		HP_bar_pos.Y(),
+		HP_bar_pos.Y() + HP_bar_size.Y(),
 		PLAYER_HP_BAR_TEXCOORD
 	);
 
@@ -124,13 +131,39 @@ void CUi::Render()
 	
 	//改造人間アイコンの描画
 	mCyborgTexture.DrawImage(
-		frame_pos.X(),
-		frame_pos.X() + CYBORG_TIPSIZE,
-		frame_pos.Y() - CYBORG_TIPSIZE -10.0f,
-		frame_pos.Y() -10.0f,
+		HP_frame_pos.X(),
+		HP_frame_pos.X() + CYBORG_TIPSIZE,
+		HP_frame_pos.Y() - CYBORG_TIPSIZE -10.0f,
+		HP_frame_pos.Y() -10.0f,
 		CYBORG_TEXCOORD
 	);
 	
+
+	CVector Cyborg_frame_pos = CVector((HP_frame_pos.X() + CYBORG_TIPSIZE) + 10.0f, HP_frame_pos.Y() - 40.0f, 0.0f);
+	CVector Cyborg_frame_size = CVector(268.0f, 14.0f, 0.0f);
+	//改造人間ゲージのフレームの描画
+	mCyborgFrameTexture.DrawImage(
+		Cyborg_frame_pos.X(),
+		Cyborg_frame_pos.X() + Cyborg_frame_size.X(),
+		Cyborg_frame_pos.Y(),
+		Cyborg_frame_pos.Y() + Cyborg_frame_size.Y(),
+		CYBORG_GAUGE_FRAME_TEXCOORD
+	);
+
+	float ChargeTimeRaito = CUfo::Instance()->CyborgChargeTime() / (float)CYBORG_CHARGETIME;
+	CVector Cyborg_bar_pos = Cyborg_frame_pos + CVector(2.0f, 2.0f, 0.0f);
+	CVector Cyborg_bar_size = CVector(264.0f, 10.0f, 0.0f);
+	Cyborg_bar_size.X(Cyborg_bar_size.X() * ChargeTimeRaito);
+	//改造人間ゲージのバーの描画
+	mCyborgBarTexture.SetColor(CVector(0.8f, 0.8f, 0.8f)); //色をグレーにする
+	mCyborgBarTexture.DrawImage(
+		Cyborg_bar_pos.X(),
+		Cyborg_bar_pos.X() + Cyborg_bar_size.X(),
+		Cyborg_bar_pos.Y(),
+		Cyborg_bar_pos.Y() + Cyborg_bar_size.Y(),
+		CYBORG_GAUGE_BAR_TEXCOORD
+	);
+
 	//文字列編集エリアの作成
 	char buf[64];
 
@@ -155,6 +188,14 @@ void CUi::Render()
 		10, 16, buf
 	);
 
+	//文字列の設定(改造人間の数カウント)
+	sprintf(buf, "%2d", CUfo::Instance()->CyborgCount());
+	//動物の数カウントの描画
+	mFont.Draw(
+		HP_frame_pos.X() + CYBORG_TIPSIZE,
+		HP_frame_pos.Y() - CYBORG_TIPSIZE - 10.0f,
+		10, 16, buf
+	);
 
 	//制限時間の計算
 	int totalSeconds = mTime / 60;   // フレーム数(60fps)を秒数に変換
@@ -170,6 +211,7 @@ void CUi::Render()
 	//制限時間の描画
 	mFont.Draw(415, 584, 10, 16, buf);
 	
+
 
 	/*
 	//描画色の設定（緑色の半透明）

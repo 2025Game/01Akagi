@@ -1,5 +1,6 @@
 #include "CUfoIdle.h"
-
+#include "CUfo.h"
+#define KEY_COOLDOWN_TIME 30
 
 // 回転速度
 #define ROTATIONSPEED 2.0f
@@ -47,5 +48,28 @@ void CUfoIdle::Update()
 	{
 		mState = EState::EABDUCTION;
 	}
-	
+
+	//キーの連続入力を防ぐ
+	if (inputCooldown-- < 0)
+	{
+		//改造人間を出す
+		if (mInput.Key('E'))
+		{
+			CUfo* ufo = CUfo::Instance();
+			int cyborgCnt = ufo->CyborgCount();
+			if (cyborgCnt > 0)
+			{
+				ufo->CyborgCount(cyborgCnt - 1);
+				ufo->AbductedHumanCount(ufo->AbductedHumanCount() - 1);
+
+				//チャージ中でなければゲージを0にする
+				if (ufo->CyborgChargeTime() == CYBORG_CHARGETIME)
+				{
+					ufo->CyborgChargeTime(0);
+				}
+			}
+			inputCooldown = KEY_COOLDOWN_TIME;
+		}
+	}
+
 }

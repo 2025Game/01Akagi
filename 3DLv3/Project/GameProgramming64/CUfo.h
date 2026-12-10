@@ -10,6 +10,8 @@
 #include "CUfoAttack.h"
 #include "CUfoDamage.h"
 #define MAX_HP 5
+#define MAX_CYBORG 5
+#define CYBORG_CHARGETIME 50
 
 
 class CUfo : public CXCharacter
@@ -41,8 +43,16 @@ public:
 	int AbductedAnimalCount() const;
 	//連れ去った動物の数を設定する
 	void AbductedAnimalCount(int count);
-
-
+	//完成した改造人間を取得する
+	int CyborgCount() const;
+	//完成した改造人間の数を設定する
+	void CyborgCount(int count);
+	///改造人間を作るための時間を計るタイマーを取得する
+	int CyborgChargeTime();
+	///改造人間を作るための時間を計るタイマーを設定する
+	void CyborgChargeTime(int time);
+	//改造人間を作る
+	void ChargeCyborg();
 private:
 	static CUfo* mpInstance;  //インスタンス
 	CColliderCapsule mColliderCapsule;  //UFOの当たり判定
@@ -59,8 +69,9 @@ private:
 	//TODO:後で消す　もし敵にもHPをつけるならCXCharacter3につける
 	int mHp;
 	int mAbductedHumanCount = 0;  //連れ去った人数
-	int mAbductedAnimalCount= 0; //連れ去った動物の数
-	int mCyborgCount;         //改造人間の数
+	int mAbductedAnimalCount= 0;  //連れ去った動物の数
+	int mCyborgCount = 0;         //完成した改造人間の数
+	int mCyborgChargeTimer = 0;   //改造人間を作るための時間を計るタイマー
 };
 
 #endif // !CUFO_H

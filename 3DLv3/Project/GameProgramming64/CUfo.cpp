@@ -25,6 +25,8 @@ CUfo::CUfo() //TODO:UFOにぴったりのコライダーを考える
 	: mColliderCapsule(this, &mMatrix, CVector(0.0f,3.5f,0.0f), CVector(0.0f, 0.5f, 0.0f), UFO_RADIUS)
 	, mAttackCapsule(this, &mMatrix, CVector(0.0f, 3.5f, 0.0f), CVector(0.0f, 3.5f, 50.0f), 5.0f)
 	, mHp(MAX_HP)
+	, mCyborgCount(0)
+	, mCyborgChargeTimer(0)
 {
 	
 	mBottomCollider[0].Set(
@@ -116,6 +118,18 @@ void CUfo::Update()
 	{
 		//カメラの位置をプレイヤーの位置から、少し上にする
 		CCamera::Instance()->Position(CVector(0.0f, 4.0f, 0.0f));
+	}
+
+	//改造人間を作る
+	if (mAbductedHumanCount > 0
+		&& mAbductedHumanCount > mCyborgCount
+		&& mCyborgCount < MAX_CYBORG)
+	{
+		ChargeCyborg();
+	}
+	else if(mCyborgCount == MAX_CYBORG )
+	{
+		mCyborgChargeTimer = CYBORG_CHARGETIME;
 	}
 	
 	//コライダの更新
@@ -277,5 +291,49 @@ int CUfo::AbductedAnimalCount() const
 void CUfo::AbductedAnimalCount(int count)
 {
 	mAbductedAnimalCount = count;
+}
+
+//完成した改造人間を取得する
+int CUfo::CyborgCount() const
+{
+	return mCyborgCount;
+}
+
+//完成した改造人間の数を設定する
+void CUfo::CyborgCount(int count)
+{
+	mCyborgCount = count;
+}
+
+///改造人間を作るための時間を計るタイマーを取得する
+int CUfo::CyborgChargeTime()
+{
+	return mCyborgChargeTimer;
+}
+
+///改造人間を作るための時間を計るタイマーを設定する
+void CUfo::CyborgChargeTime(int time)
+{
+	mCyborgChargeTimer = time;
+}
+
+//改造人間を作る
+void CUfo::ChargeCyborg()
+{
+	if (mCyborgChargeTimer < CYBORG_CHARGETIME)
+	{
+		mCyborgChargeTimer++;
+	}
+	else
+	{
+		
+		mCyborgChargeTimer = CYBORG_CHARGETIME;
+
+		if (mAbductedHumanCount > mCyborgCount)
+		{
+			mCyborgCount++;
+			mCyborgChargeTimer = 0;
+		}
+	}
 }
 

@@ -1,4 +1,5 @@
 #include "CUfoMove.h"
+#include "CUfo.h"
 #include "CXCharacter.h"
 #include "CCamera.h"
 
@@ -49,6 +50,9 @@ void CUfoMove::Update()
 		//A/W/S/Dキーが押されていないときは待機状態にする
 		mState = EState::EIDLE;
 	}
+
+
+
 	//1.カメラの右方向ベクトルを取得する
 	CVector cx;
 	//進行すべき前方向のベクトルを取得する

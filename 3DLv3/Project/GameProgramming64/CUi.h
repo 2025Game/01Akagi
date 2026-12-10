@@ -45,6 +45,8 @@ private:
 	CTexture mCowTexture;      //牛アイコン
 	CTexture mHumanTexture;    //人アイコン
 	CTexture mCyborgTexture;    //改造人間アイコン
+	CTexture mCyborgFrameTexture;  //改造人間ゲージのフレーム
+	CTexture mCyborgBarTexture;    //改造人間ゲージのバー
 
 	//クリア目標数
 	int mTargetHumanCount;  //人間の目標人数
