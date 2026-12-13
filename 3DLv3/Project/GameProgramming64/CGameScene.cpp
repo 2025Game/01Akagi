@@ -26,6 +26,8 @@ CGameScene::~CGameScene()
 {
 	delete mpUi;
 	mpUi = nullptr;
+	delete mpBoundary;
+	mpBoundary = nullptr;
 }
 void CGameScene::Load()
 {
@@ -52,6 +54,9 @@ void CGameScene::Load()
 	CCharacter3* cube = new CCube();
 	cube->Position(CVector(0.0f, 0.0f, -9.0f));
 	cube->Scale(CVector(10.0f, 0.5f, 10.0f));
+
+	mpBoundary = new CStageBoundary(CVector(0.0f, 5.0f, -9.0f), 100.0f);
+
 
 	//カメラ位置の設定
 	CCamera::Instance()->Scale(CVector(0.0f, 1.0f, -7.0f));
@@ -87,6 +92,8 @@ void CGameScene::Update()
 	//コライダの描画
 	CCollisionManager::Instance()->Render();
 
+	//ステージの境界線更新
+	mpBoundary->Update();
 
 	//時間を減らす
 	mpUi->Time(mTime--);

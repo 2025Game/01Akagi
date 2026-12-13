@@ -320,6 +320,7 @@ void CUfo::CyborgChargeTime(int time)
 //改造人間を作る
 void CUfo::ChargeCyborg()
 {
+	//タイマーをすすめる
 	if (mCyborgChargeTimer < CYBORG_CHARGETIME)
 	{
 		mCyborgChargeTimer++;
@@ -329,6 +330,7 @@ void CUfo::ChargeCyborg()
 		
 		mCyborgChargeTimer = CYBORG_CHARGETIME;
 
+		//まだ作れるなら
 		if (mAbductedHumanCount > mCyborgCount)
 		{
 			mCyborgCount++;

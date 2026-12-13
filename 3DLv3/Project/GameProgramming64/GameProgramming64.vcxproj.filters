@@ -276,6 +276,9 @@
     <ClCompile Include="CSceneManager.cpp">
       <Filter>ソース ファイル\BaseSystem\Scene</Filter>
     </ClCompile>
+    <ClCompile Include="CStageBoundary.cpp">
+      <Filter>ソース ファイル</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="CApplication.h">
@@ -511,6 +514,9 @@
     </ClInclude>
     <ClInclude Include="CSceneManager.h">
       <Filter>ソース ファイル\BaseSystem\Scene</Filter>
+    </ClInclude>
+    <ClInclude Include="CStageBoundary.h">
+      <Filter>ソース ファイル</Filter>
     </ClInclude>
   </ItemGroup>
 </Project>

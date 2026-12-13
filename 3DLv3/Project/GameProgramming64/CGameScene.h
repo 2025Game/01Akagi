@@ -6,6 +6,7 @@
 #include "CXCharacter.h"
 #include "CXPlayer.h"
 #include "CColliderMesh.h"
+#include "CStageBoundary.h"
 #include "CUi.h"
 #include "CInput.h"
 //ゲームシーン
@@ -25,6 +26,9 @@ private:
 
 	CColliderMesh mColliderMesh; //メッシュコライダ
 	CColliderMesh mTownMwsh;
+
+	//ステージの境界線
+	CStageBoundary* mpBoundary;
 
 
 	CUi* mpUi;
