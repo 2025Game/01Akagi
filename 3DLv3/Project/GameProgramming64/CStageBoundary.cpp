@@ -21,7 +21,9 @@ CStageBoundary::CStageBoundary(const CVector& center, float radius)
 			norm = sqrt(x * x + z * z);
 		} while (norm == 0.0f);  //0は除外する
 
+		//何倍するとrdiusになるかを計算
 		float scale = radius / norm;
+
 		x *= scale;
 		z *= scale;
 
@@ -34,6 +36,7 @@ CStageBoundary::CStageBoundary(const CVector& center, float radius)
 
 void CStageBoundary::Update()
 {
+	//ステージの中心からPlayerがどれだけ離れているか
 	CVector ufoPos = CUfo::Instance()->Position();
 	float dist = (ufoPos - mStageCenterPos).Length();
 	

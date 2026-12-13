@@ -8,6 +8,7 @@
 #include "Paladin.h"
 #include "CUfo.h"
 #include "CRancher.h"
+#include "CCyborg.h"
 #define TIME_LIMIT 1800 * 60  //制限時間 (秒数 * FPS)
 #define TARGET_HUMAN_COUNT 10  //人間の目標数
 #define TARGET_ANIMAL_COUNT 10 //動物の目標数
@@ -50,11 +51,13 @@ void CGameScene::Load()
 
 	CPaladin* paladin = new CPaladin(CVector(0.0f, 5.0f, -9.0f));
 	CRancher* rancher = new CRancher(CVector(30.0f, 50.0f, 20.0f));
+	CCyborg* cyborg = new CCyborg(CVector(0.0f, 5.0f, 0.0f));
 
 	CCharacter3* cube = new CCube();
 	cube->Position(CVector(0.0f, 0.0f, -9.0f));
 	cube->Scale(CVector(10.0f, 0.5f, 10.0f));
 
+	//ステージの境界を生成
 	mpBoundary = new CStageBoundary(CVector(0.0f, 5.0f, -9.0f), 100.0f);
 
 
