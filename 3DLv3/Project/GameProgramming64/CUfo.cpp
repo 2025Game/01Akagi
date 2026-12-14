@@ -1,4 +1,5 @@
 #include "CUfo.h"
+#include "CCyborg.h"
 #include "CCollisionManager.h"
 #include "CSceneManager.h"
 #include "CCamera.h"
@@ -6,6 +7,8 @@
 
 #define UFO_MODEL "res\\paladin\\Paladin WProp J Nordstrom@Idle.fbx.x"
 #define UFO_RADIUS 2.0f
+#define KEY_COOLDOWN_TIME 30
+
 
 //UFOのインスタンス
 CUfo* CUfo::mpInstance = nullptr;
@@ -120,7 +123,7 @@ void CUfo::Update()
 		CCamera::Instance()->Position(CVector(0.0f, 4.0f, 0.0f));
 	}
 
-	//改造人間を作る
+	//改造人間を作る(改造ゲージをチャージする)
 	if (mAbductedHumanCount > 0
 		&& mAbductedHumanCount > mCyborgCount
 		&& mCyborgCount < MAX_CYBORG)
@@ -130,6 +133,36 @@ void CUfo::Update()
 	else if(mCyborgCount == MAX_CYBORG )
 	{
 		mCyborgChargeTimer = CYBORG_CHARGETIME;
+	}
+
+	//キーの連続入力を防ぐ
+	if (inputCooldown-- < 0)
+	{
+		//待機、移動、高速移動状態の場合にのみ、改造人間を出すことができる
+		if (mpState->State() == EState::EIDLE
+			|| mpState->State() == EState::EMOVE
+			|| mpState->State() == EState::EMOVE_FAST)
+		{
+			//Eキー改造人間を出す
+			if (mInput.Key('E'))
+			{
+				if (mCyborgCount > 0)
+				{
+					new CCyborg(mPosition);
+					mCyborgCount--;
+					mAbductedHumanCount--;
+
+					//チャージ中でなければゲージを0にする
+					if (mCyborgChargeTimer == CYBORG_CHARGETIME)
+					{
+						mCyborgChargeTimer = 0;
+					}
+				}
+				inputCooldown = KEY_COOLDOWN_TIME;
+			}
+		}
+		
+
 	}
 	
 	//コライダの更新
@@ -142,7 +175,8 @@ void CUfo::Collision(CCollider* m, CCollider* o)
 {
 	if (o == &mColliderCapsule 
 		|| o == &mBottomCollider[0] || o == &mBottomCollider[1] 
-		|| o == &mAttackCapsule)
+		|| o == &mAttackCapsule
+		|| o ->Tag() == ETag::ECYBORG)
 	{
 		//相手がプレイヤーのコライダの時は、衝突処理を行わない
 		return;

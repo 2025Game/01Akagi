@@ -1,6 +1,7 @@
 #ifndef CUFO_H
 #define CUFO_H
 #include "CXCharacter.h"
+#include "CInput.h"
 #include "CCollider.h"
 #include "CColliderTriangle.h"
 #include "CUfoIdle.h"
@@ -72,6 +73,9 @@ private:
 	int mAbductedAnimalCount= 0;  //連れ去った動物の数
 	int mCyborgCount = 0;         //完成した改造人間の数
 	int mCyborgChargeTimer = 0;   //改造人間を作るための時間を計るタイマー
+	int inputCooldown = 0;        //キーの連続入力を防ぐタイマー
+
+	CInput mInput;
 };
 
 #endif // !CUFO_H

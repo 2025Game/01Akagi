@@ -9,9 +9,10 @@ public:
 	CCyborgWalk();
 	void Start(CXCharacter* parent) override;
 	void Update() override;
+	void SetPoint(const CVector& enemyPos);
 
 	// 衝突処理
-	// Collision(コライダ1, コライダ2)
+	//Collision(コライダ1, コライダ2)
 	void Collision(CCollider* m, CCollider* o) override;
 private:
 	int mStepNum; //ステップの順番を表す     

@@ -58,7 +58,7 @@ void CGameScene::Load()
 	cube->Scale(CVector(10.0f, 0.5f, 10.0f));
 
 	//ステージの境界を生成
-	mpBoundary = new CStageBoundary(CVector(0.0f, 5.0f, -9.0f), 100.0f);
+	mpBoundary = new CStageBoundary(CVector(0.0f, 5.0f, -9.0f), 500.0f);
 
 
 	//カメラ位置の設定

@@ -12,6 +12,7 @@ enum class ETag {
 	EABDUCTION_HATCH, //UFOの開口部
 	ERANCHER, //牧場主
 	ECYBORG,  //改造人間
+	ESEARCH,  //索敵用
 	ESWORD, //剣
 	EBULLET, //弾
 	ECube   //壁(テスト用) TODO:後で消す

@@ -10,7 +10,6 @@ public:
 	void Update() override;
 private:
 	CInput mInput;
-	int inputCooldown; //ГLБ[В╠ШAС▒У№Ч═ВЁЦhВо
 };
 
 #endif // !CUFOIDLE_H

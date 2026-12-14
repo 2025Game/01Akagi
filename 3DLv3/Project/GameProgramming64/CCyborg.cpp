@@ -8,6 +8,7 @@ const float RAD_TO_DEG = 180.0f / (float)M_PI;
 
 #define CYBORG_MODEL "res\\ラグナ.x"  //TODO:変える
 #define GRAVITY 1.0625f     // 重力 (初期値: 0.0625f)
+#define SEARCH_RADIUS 40.0f
 
 
 //static変数の定義
@@ -16,6 +17,8 @@ CModelX CCyborg::msModel;
 CCyborg::CCyborg(const CVector& pos, const CVector& rot, const CVector& scale)
 	: mColliderCapsule(this, &mCombinedMatrix, CVector(0.0f, 10.0f, 0.0f),
 		CVector(0.0f, 0.0f, 0.0f), 1.0f)
+	//, mSearchCollider(this, &mCombinedMatrix, CVector(0.0f, 5.0f, 0.0f), 
+	//	SEARCH_RADIUS)
 {
 	//1つ作成されたらその後初期値の代入はされない。
 	static bool first = true;
@@ -43,6 +46,7 @@ CCyborg::CCyborg(const CVector& pos, const CVector& rot, const CVector& scale)
 	//タグの設定
 	Tag(ETag::ECYBORG);
 	mColliderCapsule.Tag(ETag::ECYBORG);
+	mSearchCollider.Tag(ETag::ESEARCH);
 }
 
 void CCyborg::Update()
@@ -75,6 +79,13 @@ void CCyborg::Update()
 
 void CCyborg::Collision(CCollider* m, CCollider* o)
 {
+	if (o == &mColliderCapsule
+		|| o == &mSearchCollider)
+	{
+		//相手がプレイヤーのコライダの時は、衝突処理を行わない
+		return;
+	}
+
 	// 状態クラスの衝突処理
 	mpState->Collision(m, o);
 
@@ -156,4 +167,8 @@ void CCyborg::Collision()
 	mColliderCapsule.ChangePriority();
 	CCollisionManager::Instance()->Collision(
 		&mColliderCapsule, COLLISIONRANGE);
+	mSearchCollider.ChangePriority();
+	CCollisionManager::Instance()->Collision(
+		&mSearchCollider, COLLISIONRANGE
+	);
 }

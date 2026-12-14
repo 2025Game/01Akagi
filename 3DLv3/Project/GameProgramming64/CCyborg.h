@@ -2,6 +2,7 @@
 #define CCYBORG_H
 #include "CXCharacter.h"
 #include "CColliderCapsule.h"
+#include "CCollider.h"
 #include "CCyborgWalk.h"
 
 class CCyborg : public CXCharacter
@@ -19,6 +20,7 @@ public:
 private:
 	static CModelX msModel;
 	CColliderCapsule mColliderCapsule; //カプセルコライダ
+	CCollider mSearchCollider;         //索敵コライダ
 	CState* mpState;  //状態処理
 	std::unique_ptr<CCyborgWalk> mpWalk;     //歩く状態
 };
