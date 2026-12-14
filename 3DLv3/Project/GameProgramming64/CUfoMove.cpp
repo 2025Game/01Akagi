@@ -38,6 +38,7 @@ void CUfoMove::Update()
 	}
 
 	// A/W/S/DƒL[‚Å…•½•ûŒü‚Ö‚ÌˆÚ“®
+
 	if (mInput.Key('W') || mInput.Key('S') || mInput.Key('D') || mInput.Key('A'))
 	{
 		

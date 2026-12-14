@@ -56,6 +56,10 @@ public:
 	//表示確認用
 	//4×4の行列を画面出力
 	void Print();
+
+	//クオータニオンで回転行列を設定する
+	CMatrix Quaternion(float x, float y, float z, float w);
+
 private:
 	//4×4の行列データを設定
 	float mM[4][4];
