@@ -94,7 +94,7 @@ void CUi::Render()
 	
 	//ライフの量に応じて色を変える
 	CVector color = CVector(0.0f, 1.0f, 0.0f);
-	if (PlayerHpRaito <= 0.1f) color = CVector(1.0f, 0.0f, 0.0f);
+	if (PlayerHpRaito <= 0.2f) color = CVector(1.0f, 0.0f, 0.0f);
 	else if (PlayerHpRaito <= 0.5f) color = CVector(1.0f, 1.0f, 0.0f);
 	mHpBarTexture.SetColor(color);
 	//HPバーの描画

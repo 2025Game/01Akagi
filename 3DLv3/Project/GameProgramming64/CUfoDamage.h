@@ -3,7 +3,6 @@
 #include "CState.h"
 #include "CXCharacter.h"
 
-
 class CUfoDamage : public CState
 {
 public:

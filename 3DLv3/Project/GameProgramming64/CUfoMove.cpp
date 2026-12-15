@@ -18,6 +18,7 @@ void CUfoMove::Start(CXCharacter* parent)
 
 void CUfoMove::Update()
 {
+
 	// SpaceÇ≈è„è∏ÅALeftShifÇ≈â∫ç~
 	if (mInput.Key(VK_SPACE))
 	{

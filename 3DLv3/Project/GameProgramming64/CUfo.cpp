@@ -65,6 +65,8 @@ CUfo::CUfo() //TODO:UFOにぴったりのコライダーを考える
 	mpAttack = std::make_unique<CUfoAttack>();
 	//ダメージ状態の作成
 	mpDamage = std::make_unique<CUfoDamage>();
+	//死亡状態の作成
+	mpDead = std::make_unique<CUfoDead>();
 
 	//タグの設定
 	Tag(ETag::EUFO);
@@ -105,6 +107,10 @@ void CUfo::Update()
 			break;
 		case EState::EDAMAGE:
 			mpState = mpDamage.get();
+			break;
+		case EState::EDEAD:
+			mpState = mpDead.get();
+			break;
 		default:
 			break;
 		}
@@ -132,7 +138,7 @@ void CUfo::Update()
 	{
 		ChargeCyborg();
 	}
-	else if(mCyborgCount == MAX_CYBORG )
+	else if (mCyborgCount == MAX_CYBORG)
 	{
 		mCyborgChargeTimer = CYBORG_CHARGETIME;
 	}
@@ -163,22 +169,22 @@ void CUfo::Update()
 				inputCooldown = KEY_COOLDOWN_TIME;
 			}
 		}
-		
+
 
 	}
-	
+
 	//コライダの更新
 	mColliderCapsule.Update();
 	mAttackCapsule.Update();
-	
+
 }
 
 void CUfo::Collision(CCollider* m, CCollider* o)
 {
-	if (o == &mColliderCapsule 
-		|| o == &mBottomCollider[0] || o == &mBottomCollider[1] 
+	if (o == &mColliderCapsule
+		|| o == &mBottomCollider[0] || o == &mBottomCollider[1]
 		|| o == &mAttackCapsule
-		|| o ->Tag() == ETag::ECYBORG)
+		|| o->Tag() == ETag::ECYBORG)
 	{
 		//相手がプレイヤーのコライダの時は、衝突処理を行わない
 		return;
@@ -193,7 +199,7 @@ void CUfo::Collision(CCollider* m, CCollider* o)
 		if (m == &mAttackCapsule) { return; } //攻撃用コライダは判定しない
 		if (o->Type() == CCollider::EType::ETRIANGLE)
 		{
-			
+
 
 			CVector adjust;//調整用ベクトル
 			if (CCollider::CollisionTriangleCapsule(o, m, &adjust))
@@ -203,12 +209,24 @@ void CUfo::Collision(CCollider* m, CCollider* o)
 				mPosition = (CVector() * mMatrix + adjust);
 
 				//ステージのコライダならばダメージを与えてノックバックさせる
-				if (o->Tag() == ETag::EFIELD 
+				if (o->Tag() == ETag::EFIELD
 					&& mpState->State() != EState::EDAMAGE)
 				{
 					TakeDamage(1);
 					Knockback(adjust.Normalize(), 2.0f, 10);
+
+					
 				}
+				else if (o->Tag() == ETag::EFIELD
+					&& mpState->State() != EState::EDEAD)
+				{
+					//HPが0になったら
+					if (mHp <= 0)
+					{
+						mpState->State(EState::EDEAD);
+					}
+				}
+				
 			}
 
 
@@ -255,10 +273,12 @@ void CUfo::Collision()
 		&mBottomCollider[1], COLLISIONRANGE
 	);
 	
-	mAttackCapsule.ChangePriority();
+
+	//TODO:死亡状態を作ったらここでエラーが出て来ることがあるので要改善（どのようにしてDEADをの演出をしてゲームオーバー画面に遷移させるか）
+	/*mAttackCapsule.ChangePriority();
 	CCollisionManager::Instance()->Collision(
 		&mAttackCapsule, COLLISIONRANGE
-	);
+	);*/
 
 }
 void CUfo::Init(CModelX* model)
@@ -281,9 +301,10 @@ void CUfo::TakeDamage(int damage)
 	mHp -= damage;
 	printf("HP:%d\n", mHp);
 
+	//HPが0になったら
 	if (mHp <= 0)
 	{
-		CSceneManager::Instance()->ChangeScene(EScene::eOver);
+		mpState->State(EState::EDEAD);
 	}
 }
 
@@ -291,17 +312,28 @@ void CUfo::TakeDamage(int damage)
 void CUfo::Knockback(const CVector& dir, float power, int time)
 {
 
-	CUfoDamage* state = dynamic_cast<CUfoDamage*>(mpState);
+	CUfoDamage* damage = dynamic_cast<CUfoDamage*>(mpState);
 	//すでにダメージ状態なら処理しない
-	if (state == nullptr)
+	if (damage == nullptr)
 	{
-		state = mpDamage.get();
+		damage = mpDamage.get();
 		//ノックバックに必要なパラメータを準備する
-		state->SetKnockback(dir, power, time);
+		damage->SetKnockback(dir, power, time);
 
-		//ダメージ状態にする
-		mpState->State(EState::EDAMAGE);
+		//HPが0になったら
+		if (mHp <= 0)
+		{
+			//死亡状態にする
+			mpState->State(EState::EDEAD);
+		}
+		else
+		{
+			//ダメージ状態にする
+			mpState->State(EState::EDAMAGE);
+		}
+		
 	}
+	
 
 }
 

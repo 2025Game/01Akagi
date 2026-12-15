@@ -10,7 +10,8 @@
 #include "CUfoAbduction.h"
 #include "CUfoAttack.h"
 #include "CUfoDamage.h"
-#define MAX_HP 5
+#include "CUfoDead.h"
+#define MAX_HP 6
 #define MAX_CYBORG 5
 #define CYBORG_CHARGETIME 50
 
@@ -60,12 +61,14 @@ private:
 	CColliderCapsule mAttackCapsule;    //攻撃の当たり判定
 	CColliderTriangle mBottomCollider[2];//底面の当たり判定(npc回収の判定に使う)
 	CState* mpState;  //状態処理
-	std::unique_ptr <CUfoIdle> mpIdle;     //待機状態
-	std::unique_ptr<CUfoMove> mpMove;       //動く状態
-	std::unique_ptr<CUfoMoveFast> mpMoveFast; //早く動く状態
+	std::unique_ptr <CUfoIdle> mpIdle;			//待機状態
+	std::unique_ptr<CUfoMove> mpMove;		    //動く状態
+	std::unique_ptr<CUfoMoveFast> mpMoveFast;	//早く動く状態
 	std::unique_ptr<CUfoAbduction> mpAbduction; //アブダクション中状態
-	std::unique_ptr<CUfoAttack> mpAttack;  //攻撃状態
-	std::unique_ptr<CUfoDamage> mpDamage;  //ダメージ状態
+	std::unique_ptr<CUfoAttack> mpAttack;		//攻撃状態
+	std::unique_ptr<CUfoDamage> mpDamage;		//ダメージ状態
+	std::unique_ptr<CUfoDead>	mpDead;			//死亡状態
+
 
 	//TODO:後で消す　もし敵にもHPをつけるならCXCharacter3につける
 	int mHp;
@@ -73,7 +76,7 @@ private:
 	int mAbductedAnimalCount= 0;  //連れ去った動物の数
 	int mCyborgCount = 0;         //完成した改造人間の数
 	int mCyborgChargeTimer = 0;   //改造人間を作るための時間を計るタイマー
-	int inputCooldown = 0;        //キーの連続入力を防ぐタイマー
+	int inputCooldown = 0;        //キーの連続入力を防ぐタイマー　TODO
 
 	CInput mInput;
 };

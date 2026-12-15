@@ -9,7 +9,8 @@ CUfoDamage::CUfoDamage()
 }
 
 void CUfoDamage::Start(CXCharacter* parent)
-{//親のポインタを保存
+{
+	//親のポインタを保存
 	mpParent = parent;
 
 	mState = EState::EDAMAGE; //状態の種類をダメージ状態にする
