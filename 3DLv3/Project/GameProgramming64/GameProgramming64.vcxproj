@@ -81,6 +81,7 @@
     <ClCompile Include="CUfoAbduction.cpp" />
     <ClCompile Include="CUfoAttack.cpp" />
     <ClCompile Include="CUfoDamage.cpp" />
+    <ClCompile Include="CUfoDead.cpp" />
     <ClCompile Include="CUfoIdle.cpp" />
     <ClCompile Include="CUfoMove.cpp" />
     <ClCompile Include="CUfoMoveFast.cpp" />
@@ -161,6 +162,7 @@
     <ClInclude Include="CUfoAbduction.h" />
     <ClInclude Include="CUfoAttack.h" />
     <ClInclude Include="CUfoDamage.h" />
+    <ClInclude Include="CUfoDead.h" />
     <ClInclude Include="CUfoIdle.h" />
     <ClInclude Include="CUfoMove.h" />
     <ClInclude Include="CUfoMoveFast.h" />
