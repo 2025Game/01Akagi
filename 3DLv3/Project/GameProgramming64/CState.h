@@ -11,9 +11,10 @@ enum class EState
 	EMOVE,  //動く(モノ)
 	EMOVE_FAST, //はやく動く(モノ)
 	EABDUCTION, //アブダクション
-	EATTACK, // 攻撃
-	EJUMP,   // ジャンプ
-	EDAMAGE  // ダメージ
+	EATTACK,  // 攻撃
+	EJUMP,    // ジャンプ
+	EDAMAGE,  // ダメージ
+	EDEAD     //死亡
 };
 class CState
 {

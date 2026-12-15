@@ -52,7 +52,7 @@ public:
 	int CyborgChargeTime();
 	///改造人間を作るための時間を計るタイマーを設定する
 	void CyborgChargeTime(int time);
-	//改造人間を作る
+	//改造人間を作る(改造ゲージをチャージする)
 	void ChargeCyborg();
 private:
 	static CUfo* mpInstance;  //インスタンス

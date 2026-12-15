@@ -74,7 +74,7 @@ CUfo::CUfo() //TODO:UFOにぴったりのコライダーを考える
 	mAttackCapsule.Tag(ETag::EUFO_ATTACK_BEAM);
 	
 	//カメラの親をプレイヤーにする
-	CCamera::Instance()->Parent(this);
+	//CCamera::Instance()->Parent(this);
 	
 	mpInstance = this;
 }
@@ -112,6 +112,8 @@ void CUfo::Update()
 	}
 
 	//TODO:UFOをカメラが向いている方向（正面）に向くようにする
+	CVector camRot = CCamera::Instance()->Rotation();
+	Rotation(CVector(0.0f, camRot.Y(), 0.0f));
 
 	// 親クラスの更新
 	CXCharacter::Update();
@@ -120,7 +122,7 @@ void CUfo::Update()
 	if (mpState->State() != EState::EABDUCTION)
 	{
 		//カメラの位置をプレイヤーの位置から、少し上にする
-		CCamera::Instance()->Position(CVector(0.0f, 4.0f, 0.0f));
+		CCamera::Instance()->Position(mPosition + CVector(0.0f, 4.0f, 0.0f));
 	}
 
 	//改造人間を作る(改造ゲージをチャージする)
@@ -351,7 +353,7 @@ void CUfo::CyborgChargeTime(int time)
 	mCyborgChargeTimer = time;
 }
 
-//改造人間を作る
+//改造人間を作る(改造ゲージをチャージする)
 void CUfo::ChargeCyborg()
 {
 	//タイマーをすすめる

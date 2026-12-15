@@ -14,15 +14,39 @@ public:
 	void Update() override;
 	//衝突処理
 	//Collision(コライダ1, コライダ2)
-	void Collision(CCollider* m, CCollider* o) ;
+	void Collision(CCollider* m, CCollider* o);
 	//衝突処理
 	void Collision();
 private:
+	enum class ECyborgState
+	{
+		Start,	//降下状態
+		Idle,	//待機状態
+		Chase,	//追跡状態
+		Attack,	//攻撃状態
+		Damage,	//ダメージ状態
+		Dead	//死亡状態
+	};
+
+	void ChangeState(ECyborgState state);
+
+	void StateStart();
+	void StateIdle();
+	void StateChase();
+	void StateAttack();
+	void StateDamage();
+	void StateDead();
+
 	static CModelX msModel;
 	CColliderCapsule mColliderCapsule; //カプセルコライダ
 	CCollider mSearchCollider;         //索敵コライダ
-	CState* mpState;  //状態処理
-	std::unique_ptr<CCyborgWalk> mpWalk;     //歩く状態
+
+	ECyborgState mState = ECyborgState::Start;	//改造人間の状態
+	int mStateStep = 0;
+	float mElapsedTime = 0.0f;
+
+	//CState* mpState;  //状態処理
+	//std::unique_ptr<CCyborgWalk> mpWalk;     //歩く状態
 };
 
 #endif // !CCYBORG_H

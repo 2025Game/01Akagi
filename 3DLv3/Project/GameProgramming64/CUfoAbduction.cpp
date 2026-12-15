@@ -3,7 +3,7 @@
 #include "CCamera.h"
 #include "Utility.h"
 #define VELOCITY 0.1f   //カメラの移動量
-#define ABDUCTION_CAMERA_POS CVector(0.0f, 7.0f, 0.0f)  //アブダクション中のカメラの位置
+#define ABDUCTION_CAMERA_POS CVector(0.0f, 7.0f, 0.0f) + mpParent->Position()  //アブダクション中のカメラの位置
 
 CUfoAbduction::CUfoAbduction()
 	: mStepNum(0)

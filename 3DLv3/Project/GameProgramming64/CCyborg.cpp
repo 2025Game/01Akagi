@@ -32,16 +32,16 @@ CCyborg::CCyborg(const CVector& pos, const CVector& rot, const CVector& scale)
 	mRotation = rot;
 	mScale = scale;
 
-	// 歩く状態の作成
-	mpWalk = std::make_unique<CCyborgWalk>();
+	//// 歩く状態の作成
+	//mpWalk = std::make_unique<CCyborgWalk>();
 
-	//最初は歩く状態
-	mpState = mpWalk.get();
-	mpState->Start(this);
-	mState = mpState->State();
+	////最初は歩く状態
+	//mpState = mpWalk.get();
+	//mpState->Start(this);
+	//mState = mpState->State();
 
-	//状態の更新
-	mpState->Update();
+	////状態の更新
+	//mpState->Update();
 
 	//タグの設定
 	Tag(ETag::ECYBORG);
@@ -51,23 +51,33 @@ CCyborg::CCyborg(const CVector& pos, const CVector& rot, const CVector& scale)
 
 void CCyborg::Update()
 {
+
+	switch (mState)
+	{
+	case ECyborgState::Start:	StateStart();	 break;
+	case ECyborgState::Idle:	StateIdle();	 break;
+	case ECyborgState::Chase:	StateChase();	 break;
+	case ECyborgState::Attack:  StateAttack();	 break;
+	case ECyborgState::Damage:  StateDamage();	 break;
+	case ECyborgState::Dead:	StateDead();	 break;
+	}
 	// 状態の更新
-	mpState->Update();
+	//mpState->Update();
 
 	//状態の切り替え
-	if (mState != mpState->State())
-	{
-		mState = mpState->State();
-		switch (mState) {
-		case EState::EWALK:
-			mpState = mpWalk.get();
-			break;
-		default:
-			break;
-		}
-		mpState->Start(this);
+	//if (mState != mpState->State())
+	//{
+	//	mState = mpState->State();
+	//	switch (mState) {
+	//	case EState::EWALK:
+	//		mpState = mpWalk.get();
+	//		break;
+	//	default:
+	//		break;
+	//	}
+	//	mpState->Start(this);
 
-	}
+	//}
 	// GRAVITYの大きさぶんだけ、下方向へ移動させる
 	mPosition = mPosition - CVector(0.0f, GRAVITY, 0.0f);
 
@@ -87,7 +97,7 @@ void CCyborg::Collision(CCollider* m, CCollider* o)
 	}
 
 	// 状態クラスの衝突処理
-	mpState->Collision(m, o);
+	//mpState->Collision(m, o);
 
 	//自身のコライダタイプの判定
 	switch (m->Type()) {
@@ -171,4 +181,46 @@ void CCyborg::Collision()
 	CCollisionManager::Instance()->Collision(
 		&mSearchCollider, COLLISIONRANGE
 	);
+}
+
+void CCyborg::ChangeState(ECyborgState state)
+{
+	mState = state;
+	mStateStep = 0;
+	mElapsedTime = 0.0f;
+}
+
+void CCyborg::StateStart()
+{
+}
+
+void CCyborg::StateIdle()
+{
+	//索敵範囲内に敵がいる場合は、追跡状態へ遷移
+	if (true)
+	{
+		ChangeState(ECyborgState::Chase);
+	}
+	else
+	{
+
+	}
+}
+
+void CCyborg::StateChase()
+{
+	//敵の方向へ移動
+	//攻撃範囲内になった場合は攻撃状態に移動
+}
+
+void CCyborg::StateAttack()
+{
+}
+
+void CCyborg::StateDamage()
+{
+}
+
+void CCyborg::StateDead()
+{
 }

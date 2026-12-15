@@ -49,13 +49,14 @@ void CGameScene::Load()
 	//メッシュコライダを生成する
 	mColliderMesh.Set(nullptr, nullptr, &mBackGround);
 
-	CPaladin* paladin = new CPaladin(CVector(0.0f, 5.0f, -9.0f));
+
+	//CPaladin* paladin = new CPaladin(CVector(0.0f, 5.0f, -9.0f));
 	CRancher* rancher = new CRancher(CVector(30.0f, 50.0f, 20.0f));
 	CCyborg* cyborg = new CCyborg(CVector(0.0f, 5.0f, 0.0f));
 
-	CCharacter3* cube = new CCube();
+	/*CCharacter3* cube = new CCube();
 	cube->Position(CVector(0.0f, 0.0f, -9.0f));
-	cube->Scale(CVector(10.0f, 0.5f, 10.0f));
+	cube->Scale(CVector(10.0f, 0.5f, 10.0f));*/
 
 	//ステージの境界を生成
 	mpBoundary = new CStageBoundary(CVector(0.0f, 5.0f, -9.0f), 500.0f);

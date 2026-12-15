@@ -3,7 +3,7 @@
 #include "CCamera.h"
 
 //移動速度
-#define VELOCITY 1.0f
+#define VELOCITY 4.0f
 // 回転速度
 #define ROTATIONSPEED 30.0f
 
@@ -34,14 +34,29 @@ void CUfoMoveFast::Update()
 				mpParent->MatrixRotate().VectorY() * -VELOCITY);
 		}
 
-		//A/W/S/Dキーで水平方向への移動
-		if (mInput.Key('W') || mInput.Key('S') || mInput.Key('D') || mInput.Key('A'))
-		{
+		//カメラの方向を取得する
+		CVector camSide = CCamera::Instance()->ModelViewInverse().VectorX();
+		CVector camForward = CCamera::Instance()->ModelViewInverse().VectorZ();
+		camForward.Y(0.0f);
+		camForward.Normalize();
 
+
+		CVector inputDir(0.0f, 0.0f, 0.0f);
+
+		//入力に応じて方向ベクトルを設定する
+		if (mInput.Key('W')) inputDir.Z(-1.0f);
+		else if (mInput.Key('S')) inputDir.Z(1.0f);
+		else if (mInput.Key('D')) inputDir.X(1.0f);
+		else if (mInput.Key('A')) inputDir.X(-1.0f);
+
+		//入力があれば
+		if (inputDir.Length() > 0.0f)
+		{
+			CVector moveDir = (camSide * inputDir.X() + camForward * inputDir.Z()).Normalize();
 			CVector p = mpParent->Position();
-			mpParent->Position(p +
-				mpParent->MatrixRotate().VectorZ() * VELOCITY);
+			mpParent->Position(p + moveDir * VELOCITY);
 		}
+
 	}
 	else
 	{
@@ -49,53 +64,5 @@ void CUfoMoveFast::Update()
 		mState = EState::EIDLE;
 	}
 
-	//1.カメラの右方向ベクトルを取得する
-	CVector cx;
-	// 進行すべき前方向のベクトルを取得する
-	CVector cz;
 
-	if (mInput.Key('W'))
-	{
-		cx = CCamera::Instance()->ModelViewInverse().VectorX();
-		cz = CCamera::Instance()->ModelViewInverse().VectorZ() * -1;
-	}
-	if (mInput.Key('S'))
-	{
-		cx = CCamera::Instance()->ModelViewInverse().VectorX() * -1;
-		cz = CCamera::Instance()->ModelViewInverse().VectorZ();
-	}
-	if (mInput.Key('D'))
-	{
-		cx = CCamera::Instance()->ModelViewInverse().VectorZ();
-		cz = CCamera::Instance()->ModelViewInverse().VectorX();
-	}
-	if (mInput.Key('A'))
-	{
-		cx = CCamera::Instance()->ModelViewInverse().VectorZ() * -1;
-		cz = CCamera::Instance()->ModelViewInverse().VectorX() * -1;
-	}
-
-	// 2.プレイヤーの前方向ベクトルを取得する
-	CVector fwd = mpParent->CombinedMatrix().VectorZ();
-
-
-
-	//3.内積を計算して、回転量を求める
-	float dx = cx.Dot(fwd);
-	float dz = cz.Dot(fwd);
-	if (abs(dx) < 0.01f)
-	{
-		if (dz < 0.0f)
-		{
-			dx = 1.0f;
-		}
-	}
-	CVector rot(0.0f, dx * 100.0f, 0.0f);
-
-
-	//4.プレイヤーをカメラ方向へ回転させる
-	mpParent->Rotation(mpParent->Rotation() + rot);
-	//カメラは逆回転させる
-	//プレイヤーが回転してもカメラも一緒に回転するので、回わってしまうため。
-	CCamera::Instance()->Rotation(CCamera::Instance()->Rotation() - rot);
 }
